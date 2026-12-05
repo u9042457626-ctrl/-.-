@@ -3,7 +3,7 @@
 ## Product intent & audience
 
 - Site: psychological help after breakup/divorce; single-page React landing with green-and-white design.
-- Goal of current iteration: replace direct-to-Telegram-bot links on all «Записаться на консультацию» buttons with an on-site booking form; leads flow into the existing Telegram bot → existing Telegram channel (shared with a separate divorce site, which must not be modified).
+- Booking form on-site (replaced direct Telegram-bot links); leads flow into the existing Telegram bot → existing Telegram channel (shared with a separate divorce site, which must not be modified).
 - Audience: Russian-speaking people seeking post-breakup support; sensitive context → privacy-focused copy.
 
 ## Brand personality & voice
@@ -13,18 +13,19 @@
 ## Visual design & UX direction
 
 - Preserve existing green-and-white palette; form styled to match.
-- Form fields in fixed order: contact-method radio (MAX, Telegram, WhatsApp, Телефонный звонок; none preselected; client selects one), consent note, name (required), phone (required), comment (optional), personal-data consent checkbox, submit button «Отправить заявку».
+- Form fields in fixed order: contact-method radio (MAX, Telegram, WhatsApp, Телефонный звонок; none preselected), consent note, name (required), phone (required), comment (optional), submit button «Отправить заявку».
+- No personal-data consent checkbox in the form — user explicitly removed it (2025 update); submission requires no extra clicks beyond required fields.
 - Mobile-first adaptation required.
 - Success flow redirects to dedicated `/thanks` thank-you page (exact copy supplied by user); page fires ad-conversion events (Meta Pixel custom event) and preserves UTM params in URL for conversion tracking.
 
 ## Decisions, constraints & rationale
 
 - Framework: Vite + React; React Router added for `/thanks` route.
-- All submit buttons changed from Telegram bot links to opening the booking form modal.
+- All submit buttons open the booking form modal.
 - Submissions handled via secure server-side function (Supabase edge function): lead stored in DB table, then forwarded to Telegram; bot token kept in server-side secrets, never exposed to browser.
 - Telegram message uses exact user-specified format: source mark «Расставание / Развод», name, phone, contact method, comment, date/time, plus page URL and UTM tags when present.
 - Idempotency: double-submit prevented (button disabled during send); no success indication on error.
-- Only the booking form/thank-you flow was changed; rest of the landing untouched.
+- Consent checkbox removed per user request; everything else (fields, design, Telegram sending, thanks page) unchanged.
 
 ## Open questions & assumptions
 
