@@ -4,7 +4,7 @@ import { ArrowUpRight, Instagram, Send, ShieldCheck, Clock, Users, Compass, Hear
 import { BookingModal } from "./BookingModal";
 
 const TG_LINK = "https://t.me/prostranstvopsihologii1_bot";
-const INSTAGRAM_LINK = "https://www.instagram.com/prostranstvo.psihologii/";
+const INSTAGRAM_LINK = "https://www.instagram.com/prostranstvo_psihologii/";
 
 const heroImg =
   "https://images.pexels.com/photos/5253698/pexels-photo-5253698.jpeg?auto=compress&cs=tinysrgb&h=1400&w=1000";
