@@ -17,6 +17,7 @@
 - Preserve existing green-and-white palette, photos, and fonts; new sections styled to match.
 - Section structure (per latest ТЗ, implemented): hero (headline + subtext + «Онлайн · 60 минут» + price + guarantee + CTA, existing photo kept) → «Узнаёте себя?» (6 cards + supporting line) → «Почему так трудно?» (compact text only, no cards) → «Чем поможет психолог?» (6 bullets) → «Как проходит консультация?» (4 steps + no-prep reassurance) → community block → pricing → 3-step how-to-book → final block with «Онлайн · 60 минут · 19 $».
 - All CTAs: «Записаться на консультацию»; all submit buttons open the booking form modal.
+- Header social icons: Telegram icon links to t.me/prostranstvo_psihologii (user's Telegram profile, not the bot); both Telegram and Instagram icons point to the same profile.
 - Form fields in fixed order: contact-method radio (MAX, Telegram, WhatsApp, Телефонный звонок; none preselected), consent note, name (required), phone (required), comment (optional), submit button «Отправить заявку».
 - No personal-data consent checkbox — user explicitly removed it; submission requires no extra clicks beyond required fields.
 - Avoid text-heavy layout; page overload with copy is explicitly undesirable.
