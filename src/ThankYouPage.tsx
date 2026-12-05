@@ -16,7 +16,7 @@ export function ThankYouPage() {
             <img
               src="/images/Минималистичныи_зеленыи_логотип_с_лотосом.webp"
               alt="Логотип Пространства психологии"
-              className="h-full w-full object-cover"
+              className="logo-mark h-full w-full object-cover"
             />
           </span>
           <span className="font-sans text-lg md:text-xl font-bold leading-tight">Пространство психологии</span>

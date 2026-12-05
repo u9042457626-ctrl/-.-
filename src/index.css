@@ -38,6 +38,8 @@ p { text-wrap: pretty; }
 .portrait-section::before { top: 15%; right: -130px; }
 
 .image-frame { box-shadow: 18px 22px 0 rgba(74,157,156,.16); border-radius: 3px 42px 3px 42px; }
+
+.logo-mark { filter: hue-rotate(95deg) saturate(.72); }
 .image-frame img { transition: transform .8s cubic-bezier(.2,.7,.2,1), filter .4s ease; }
 .image-frame:hover img { transform: scale(1.035); filter: saturate(.9); }
 
