@@ -157,6 +157,12 @@ function AppRasstavanie() {
                 className="h-full w-full object-cover"
               />
             </span>
+            <span className="font-sans text-lg md:text-xl font-bold leading-tight truncate">
+              Пространство психологии
+              <span className="hidden sm:block font-sans text-[11px] tracking-[0.16em] uppercase text-muted mt-0.5">
+                Психологическое сообщество
+              </span>
+            </span>
           </a>
           <div className="flex items-center gap-1.5 md:gap-2 shrink-0">
             <div className="text-[13px] md:text-[13px] text-muted hidden lg:block mr-3">
