@@ -1,6 +1,6 @@
 import { useState, useEffect, useRef } from "react";
 import type { ReactNode, MouseEvent } from "react";
-import { ArrowUpRight, Instagram, Send, ShieldCheck, Clock, Users, Compass, Heart, Lock, CircleHelp as HelpCircle, CircleDollarSign, Wind, TrendingDown, Brain, Sun } from "lucide-react";
+import { ArrowUpRight, Instagram, Send, ShieldCheck, Clock, Users, Compass, Heart, Lock, CircleHelp as HelpCircle, CircleDollarSign, Wind, Sun } from "lucide-react";
 import { BookingModal } from "./BookingModal";
 
 const TG_LINK = "https://t.me/prostranstvopsihologii1_bot";
@@ -15,92 +15,45 @@ const finalImg =
 
 // Block 2 — states (recognising the problem)
 const states = [
-  {
-    no: "01",
-    title: "Постоянно думаете о прошлом",
-    text: "Снова вспоминаете разговоры, хорошие моменты и то, что хотелось бы изменить.",
-  },
-  {
-    no: "02",
-    title: "Осталась обида или злость",
-    text: "Вроде бы всё закончилось, но некоторые слова и поступки до сих пор задевают.",
-  },
-  {
-    no: "03",
-    title: "Вините себя",
-    text: "Думаете, что могли поступить иначе. Снова и снова ищете, где допустили ошибку.",
-  },
-  {
-    no: "04",
-    title: "Тревожно за будущее",
-    text: "Не знаете, как привыкнуть к жизни без этих отношений и что делать дальше.",
-  },
+  "Постоянно думаете о бывшем партнёре",
+  "Не можете отпустить прошлое",
+  "Продолжаете надеяться, что отношения восстановятся",
+  "Испытываете обиду, злость или чувство вины",
+  "Чувствуете одиночество и внутреннюю пустоту",
+  "Не представляете, как жить дальше",
 ];
 
-// Block 3 — reasons (why it's hard to let go)
-const reasons = [
-  {
-    icon: TrendingDown,
-    title: "Осталось много вопросов",
-    text: "Вы пытаетесь понять, почему всё произошло именно так и можно ли было что-то изменить.",
-  },
-  {
-    icon: HelpCircle,
-    title: "Трудно привыкнуть к переменам",
-    text: "Раньше вы многое делали вместе. Теперь приходится привыкать к другой жизни.",
-  },
-  {
-    icon: Heart,
-    title: "Воспоминания возвращаются",
-    text: "Иногда кажется, что стало легче. Но случайная фотография, песня или место снова напоминают о прошлом.",
-  },
-  {
-    icon: Wind,
-    title: "Не знаете, что делать с чувствами",
-    text: "Вы можете одновременно скучать, злиться и понимать, что возвращаться не хотите.",
-  },
-];
-
-// Block 4 — how consultation can help (different layout: vertical list with accents)
+// Block 4 — how a psychologist can help
 const helpDirections = [
-  {
-    icon: Compass,
-    title: "Разобраться в чувствах",
-    text: "Понять, почему после расставания остаются обида, тревога, вина или тоска.",
-  },
-  {
-    icon: ShieldCheck,
-    title: "Посмотреть на ситуацию иначе",
-    text: "Разобраться в произошедшем без постоянных обвинений себя или бывшего партнёра.",
-  },
-  {
-    icon: Brain,
-    title: "Понять, что вам сейчас нужно",
-    text: "Определить, что особенно беспокоит и на что стоит обратить внимание.",
-  },
-  {
-    icon: Sun,
-    title: "Найти следующие шаги",
-    text: "Обсудить, что может помочь вам справляться с переживаниями и двигаться дальше.",
-  },
+  { icon: Wind, text: "Справиться с душевной болью и тревогой" },
+  { icon: Heart, text: "Разобраться в своих чувствах и переживаниях" },
+  { icon: HelpCircle, text: "Понять, почему так трудно отпустить прошлое" },
+  { icon: ShieldCheck, text: "Справиться с обидой и чувством вины" },
+  { icon: Sun, text: "Восстановить самооценку и уверенность в себе" },
+  { icon: Compass, text: "Постепенно вернуться к полноценной жизни" },
 ];
 
-// Block 5 — what to expect on the consultation (3 steps)
+// Block 5 — how the consultation goes
 const steps = [
   {
     num: "01",
-    title: "Расскажете о своей ситуации",
-    text: "Вы сможете поделиться тем, что произошло и что беспокоит вас сейчас.",
+    title: "Рассказываете о ситуации",
+    text: "Вы рассказываете о своей ситуации и о том, что вас беспокоит.",
   },
   {
     num: "02",
-    title: "Разберётесь в переживаниях",
-    text: "Психолог поможет лучше понять ваши чувства и причины беспокойства.",
+    title: "Разбираетесь в причинах",
+    text: "Вместе с психологом разбираетесь в причинах своего эмоционального состояния.",
   },
   {
     num: "03",
-    title: "Обсудите, что делать дальше",
-    text: "Вместе вы определите, какие шаги могут помочь именно в вашей ситуации.",
+    title: "Определяете, что мешает",
+    text: "Определяете, что мешает вам справиться с переживаниями.",
+  },
+  {
+    num: "04",
+    title: "Намечаете шаги",
+    text: "Намечаете дальнейшие шаги для эмоционального восстановления.",
   },
 ];
 
@@ -108,7 +61,6 @@ const steps = [
 const principles = [
   { icon: Users, text: "Индивидуальные онлайн-консультации" },
   { icon: Clock, text: "Внимательное отношение к вашей ситуации" },
-  { icon: Heart, text: "Без осуждения и навязанных решений" },
   { icon: Lock, text: "Возможность получить поддержку, не выходя из дома" },
 ];
 
@@ -117,12 +69,12 @@ const applySteps = [
   {
     num: "01",
     title: "Оставьте заявку",
-    text: "Нажмите кнопку записи и ответьте на несколько коротких вопросов.",
+    text: "Заполните короткую форму и выберите удобный способ связи.",
   },
   {
     num: "02",
     title: "Выберите время",
-    text: "Мы свяжемся с вами и поможем подобрать удобное время консультации.",
+    text: "Мы свяжемся с вами выбранным способом и поможем подобрать удобное время консультации.",
   },
   {
     num: "03",
@@ -238,20 +190,16 @@ function AppRasstavanie() {
       </header>
 
       <main>
-        {/* 1. Hero — «Это про меня, здесь мне могут помочь» */}
+        {/* 1. Hero */}
         <section ref={heroRef} className="hero-section relative overflow-hidden py-12 md:py-16">
           <div className="w-full max-w-[1160px] mx-auto px-6 grid md:grid-cols-[1.05fr_0.95fr] gap-8 md:gap-[6%] items-center">
             <div className="order-1 md:order-1 reveal">
               <Eyebrow className="hidden md:block">Пространство психологии</Eyebrow>
               <h1 className="text-[32px] md:text-[56px] leading-[1.15] my-4 md:my-5">
-                Отношения закончились. Почему внутри всё ещё неспокойно?
+                Психолог после расставания или развода — онлайн
               </h1>
               <p className="text-lg leading-[1.6] text-body max-w-[530px] mb-3">
-                Вы можете скучать, злиться, винить себя или чувствовать пустоту.
-              </p>
-              <p className="text-lg leading-[1.6] text-body max-w-[530px] mb-3">
-                Даже если расставание было вашим решением, переживания не всегда проходят сразу.
-                На индивидуальной консультации психолог поможет разобраться в чувствах и понять, как двигаться дальше.
+                Поможем справиться с душевной болью, отпустить прошлое и вернуть внутреннее спокойствие.
               </p>
               <div className="flex flex-col items-start gap-2.5 text-base md:text-[16px] text-deep mb-5">
                 <span className="inline-flex items-center gap-1.5">
@@ -278,128 +226,97 @@ function AppRasstavanie() {
           </div>
         </section>
 
-        {/* 2. Знакомы ли вам эти состояния? */}
+        {/* 2. Узнаёте себя? */}
         <section className="editorial-section relative overflow-hidden bg-paper py-14 md:py-24">
           <div className="w-full max-w-[1160px] mx-auto px-6">
             <h2 className="text-[32px] md:text-[52px] leading-[1.2] my-3 md:my-6 max-w-[700px] mx-auto text-center">
               Узнаёте себя?
             </h2>
-            <p className="text-base md:text-[18px] text-muted mb-10 leading-[1.7] max-w-[700px] mx-auto text-center">
-              После расставания бывает по-разному. Возможно, что-то из этого вам знакомо.
-            </p>
-            <div className="grid sm:grid-cols-2 gap-3.5">
-              {states.map((s, i) => (
+            <div className="grid sm:grid-cols-2 gap-3.5 mt-8">
+              {states.map((title, i) => (
                 <article
-                  key={s.no}
-                  className={`botanical-card bg-cream p-6 md:p-8 border border-line min-h-[170px] reveal reveal-delay-${i + 1}`}
+                  key={title}
+                  className={`botanical-card bg-cream p-6 md:p-8 border border-line min-h-[110px] reveal reveal-delay-${(i % 4) + 1}`}
                 >
-                  <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-sage font-sans text-base font-bold tabular-nums text-deep leading-none mb-3">
-                    {s.no}
-                  </span>
-                  <h3 className="text-[24px] md:text-[24px] leading-[1.35] my-2.5">{s.title}</h3>
-                  <p className="text-base md:text-[16px] text-muted m-0 leading-[1.6]">{s.text}</p>
-                </article>
-              ))}
-            </div>
-            <p className="font-sans text-[24px] md:text-[30px] font-semibold leading-[1.4] text-deep mt-10 max-w-[860px] mx-auto text-center">
-              Возможно, вам знакомо сразу несколько таких чувств. Необязательно справляться с ними в одиночку.
-            </p>
-          </div>
-        </section>
-
-        {/* 3. Почему так сложно отпустить прошлые отношения? */}
-        <section className="reasons-section relative overflow-hidden py-14 md:py-24">
-          <div className="w-full max-w-[1160px] mx-auto px-6">
-            <div className="text-center max-w-[700px] mx-auto">
-              <h2 className="text-[32px] md:text-[52px] leading-[1.2] my-3 md:my-6">
-                Почему после расставания так трудно успокоиться?
-              </h2>
-              <p className="text-base md:text-[18px] text-muted mt-4">
-                Даже когда отношения закончились, чувства не исчезают сразу. И это может происходить по разным причинам.
-              </p>
-            </div>
-            <div className="grid sm:grid-cols-2 gap-3.5 mt-10">
-              {reasons.map((r, i) => (
-                <article
-                  key={r.title}
-                  className={`reason-card bg-paper p-6 md:p-8 border border-line reveal reveal-delay-${i + 1}`}
-                >
-                  <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-leaf text-deep mb-4">
-                    <r.icon className="w-5 h-5" strokeWidth={1.5} />
-                  </span>
-                  <h3 className="text-[24px] md:text-[24px] leading-[1.35] mb-2">{r.title}</h3>
-                  <p className="text-base md:text-[16px] text-muted m-0 leading-[1.6]">{r.text}</p>
-                </article>
-              ))}
-            </div>
-            <blockquote className="font-sans text-[20px] md:text-[26px] font-medium leading-[1.45] text-deep mt-10 max-w-[700px] mx-auto text-center border-l-4 border-olive pl-6 md:pl-8">
-              Необязательно искать ответы на все вопросы самостоятельно. Иногда разговор с психологом помогает лучше понять, что с вами происходит.
-            </blockquote>
-          </div>
-        </section>
-
-        {/* 4. Чем может быть полезна консультация психолога? */}
-        <section className="help-section relative overflow-hidden bg-paper py-14 md:py-24">
-          <div className="w-full max-w-[1160px] mx-auto px-6">
-            <div className="text-center max-w-[700px] mx-auto">
-              <h2 className="text-[32px] md:text-[52px] leading-[1.2] my-3 md:my-6">
-                Чем может помочь консультация психолога?
-              </h2>
-              <p className="text-base md:text-[18px] text-muted mt-4">
-                На консультации можно спокойно поговорить о том, что вас беспокоит, и вместе со специалистом разобраться в ситуации.
-              </p>
-            </div>
-            <div className="mt-10 space-y-3.5 max-w-[760px] mx-auto">
-              {helpDirections.map((d, i) => (
-                <article
-                  key={d.title}
-                  className={`help-item flex items-start gap-4 md:gap-5 bg-cream p-6 md:p-7 border border-line rounded-[3px] reveal reveal-delay-${i + 1}`}
-                >
-                  <span className="flex h-11 w-11 md:h-12 md:w-12 shrink-0 items-center justify-center rounded-full bg-sage text-deep mt-0.5">
-                    <d.icon className="w-5 h-5 md:w-6 md:h-6" strokeWidth={1.5} />
-                  </span>
-                  <div>
-                    <h3 className="text-[20px] md:text-[22px] leading-[1.35] mb-1.5">{d.title}</h3>
-                    <p className="text-base md:text-[16px] text-muted m-0 leading-[1.6]">{d.text}</p>
+                  <div className="flex items-start gap-4">
+                    <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-sage font-sans text-base font-bold tabular-nums text-deep leading-none">
+                      {String(i + 1).padStart(2, "0")}
+                    </span>
+                    <h3 className="text-[20px] md:text-[22px] leading-[1.35] m-0">{title}</h3>
                   </div>
                 </article>
               ))}
             </div>
-            <p className="font-sans text-[20px] md:text-[26px] font-medium leading-[1.45] text-deep mt-10 max-w-[700px] mx-auto text-center">
-              Вам не нужно заранее знать, с чего начать разговор. Можно просто рассказать о том, что вас беспокоит.
+            <p className="font-sans text-[24px] md:text-[30px] font-semibold leading-[1.4] text-deep mt-10 max-w-[860px] mx-auto text-center">
+              Даже если отношения закончились, эмоциональная связь с близким человеком может сохраняться долгое время.
             </p>
           </div>
         </section>
 
-        {/* 5. Что вас ждёт на консультации? — 3 шага */}
+        {/* 3. Почему после разрыва отношений так трудно? — компактный блок */}
+        <section className="reasons-section relative overflow-hidden py-14 md:py-24">
+          <div className="w-full max-w-[700px] mx-auto px-6 text-center">
+            <h2 className="text-[32px] md:text-[52px] leading-[1.2] my-3 md:my-6">
+              Почему после разрыва отношений так трудно?
+            </h2>
+            <div className="space-y-4 text-base md:text-[18px] text-body leading-[1.65] mt-6">
+              <p>Вы могли привыкнуть к человеку, совместным планам, привычному образу жизни и ощущению близости.</p>
+              <p>Когда отношения заканчиваются, приходится справляться не только с потерей близкого человека, но и с изменением привычной жизни.</p>
+              <p>Иногда самостоятельно справиться с этими переживаниями бывает трудно.</p>
+            </div>
+          </div>
+        </section>
+
+        {/* 4. Чем поможет психолог? */}
+        <section className="help-section relative overflow-hidden bg-paper py-14 md:py-24">
+          <div className="w-full max-w-[1160px] mx-auto px-6">
+            <div className="text-center max-w-[700px] mx-auto">
+              <h2 className="text-[32px] md:text-[52px] leading-[1.2] my-3 md:my-6">
+                Чем поможет психолог?
+              </h2>
+            </div>
+            <div className="mt-10 space-y-3.5 max-w-[760px] mx-auto">
+              {helpDirections.map((d, i) => (
+                <article
+                  key={d.text}
+                  className={`help-item flex items-center gap-4 md:gap-5 bg-cream p-5 md:p-6 border border-line rounded-[3px] reveal reveal-delay-${(i % 4) + 1}`}
+                >
+                  <span className="flex h-11 w-11 md:h-12 md:w-12 shrink-0 items-center justify-center rounded-full bg-sage text-deep">
+                    <d.icon className="w-5 h-5 md:w-6 md:h-6" strokeWidth={1.5} />
+                  </span>
+                  <h3 className="text-[18px] md:text-[20px] leading-[1.4] m-0">{d.text}</h3>
+                </article>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        {/* 5. Как проходит консультация? */}
         <section className="steps-section relative overflow-hidden py-14 md:py-24">
           <div className="w-full max-w-[1160px] mx-auto px-6">
             <div className="text-center max-w-[700px] mx-auto">
               <h2 className="text-[32px] md:text-[52px] leading-[1.2] my-3 md:my-6">
-                Что вас ждёт на консультации?
+                Как проходит консультация?
               </h2>
-              <p className="text-base md:text-[18px] text-muted mt-4">
-                Это индивидуальный разговор с психологом. Вам не нужно специально готовиться или подбирать правильные слова.
-              </p>
             </div>
-            <div className="grid md:grid-cols-3 gap-3.5 mt-10">
+            <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-3.5 mt-10">
               {steps.map((s, i) => (
                 <article
-                  key={s.title}
+                  key={s.num}
                   className={`step-card bg-paper p-6 md:p-7 border-t-2 border-olive reveal reveal-delay-${i + 1}`}
                 >
                   <div className="flex items-center gap-3 mb-2.5">
                     <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-sage font-sans text-base font-bold tabular-nums text-deep leading-none">
                       {s.num}
                     </span>
-                    <h3 className="text-[24px] md:text-[24px] leading-[1.35] m-0">{s.title}</h3>
+                    <h3 className="text-[20px] md:text-[20px] leading-[1.35] m-0">{s.title}</h3>
                   </div>
                   <p className="text-base md:text-[16px] text-muted m-0 leading-[1.6]">{s.text}</p>
                 </article>
               ))}
             </div>
             <p className="font-sans text-[20px] md:text-[26px] font-medium leading-[1.45] text-deep mt-10 max-w-[700px] mx-auto text-center">
-              Здесь вас не будут осуждать или решать за вас. Вы сможете спокойно поговорить о том, что для вас важно.
+              Вам не нужно заранее готовиться к консультации или знать, с чего начать разговор.
             </p>
             <div className="text-center mt-10">
               <CTAButton variant="outline" onOpenForm={() => openFormAndTrack()}>Записаться на консультацию</CTAButton>
@@ -407,7 +324,7 @@ function AppRasstavanie() {
           </div>
         </section>
 
-        {/* 6. Как мы можем вам помочь — сообщество */}
+        {/* 6. Пространство психологии — сообщество */}
         <section className="portrait-section relative overflow-hidden py-14 md:py-24">
           <div className="w-full max-w-[1160px] mx-auto px-6 grid md:grid-cols-[0.85fr_1.15fr] gap-8 md:gap-[7%] items-center">
             <div className="image-frame h-[340px] md:h-[500px] bg-[#bedede] overflow-hidden">
@@ -424,11 +341,7 @@ function AppRasstavanie() {
               </h2>
               <p className="text-base md:text-[18px] text-muted mb-4 leading-[1.6]">
                 «Пространство психологии» — место, где можно получить психологическую поддержку, когда в жизни становится непросто.
-                Мы помогаем людям разобраться в переживаниях, отношениях и сложных жизненных ситуациях.
                 Вы можете говорить о своих чувствах открыто, без страха осуждения.
-              </p>
-              <p className="font-sans text-[20px] md:text-[24px] font-semibold leading-[1.4] text-deep mb-4">
-                Что важно в нашей работе
               </p>
               <div className="space-y-3">
                 {principles.map((p) => (
@@ -440,9 +353,6 @@ function AppRasstavanie() {
                   </div>
                 ))}
               </div>
-              <p className="text-base md:text-[18px] text-muted mt-6 leading-[1.6]">
-                Вы можете начать с разговора о том, что чувствуете сейчас.
-              </p>
             </div>
           </div>
         </section>
@@ -450,21 +360,17 @@ function AppRasstavanie() {
         {/* 7. Стоимость консультации */}
         <section className="price-section relative overflow-hidden py-14 md:py-24">
           <div className="w-full max-w-[760px] mx-auto px-6 text-center">
-            <h2 className="text-[32px] md:text-[52px] leading-[1.2] my-3 md:my-6">
-              Первый шаг к пониманию себя
-            </h2>
             <div className="mt-8 p-8 md:p-12 bg-paper border border-line shadow-[0_22px_65px_#0a3d3c18] reveal">
               <div className="font-sans font-bold tabular-nums tracking-[-0.02em] text-[58px] md:text-[64px] leading-[1.1] text-deep my-4">
                 19 $
               </div>
               <p className="font-sans text-2xl md:text-2xl font-semibold text-ink mb-2">
-                Стоимость консультации — <span className="font-sans font-semibold tabular-nums tracking-normal">19</span> долларов
+                Индивидуальная онлайн-консультация с психологом
               </p>
               <p className="text-base md:text-[18px] text-muted mb-7">
-                Индивидуальная онлайн-консультация с психологом. 60 минут, чтобы спокойно поговорить о вашей ситуации,
-                разобраться в чувствах и обсудить возможные следующие шаги.
+                Продолжительность — 60 минут.
               </p>
-              <CTAButton onOpenForm={() => openFormAndTrack()}>Записаться за 19 $</CTAButton>
+              <CTAButton onOpenForm={() => openFormAndTrack()}>Записаться на консультацию</CTAButton>
             </div>
             <div className="mt-6 flex gap-4 text-left bg-sage p-7 md:p-8 items-start">
               <ShieldCheck className="w-8 h-8 text-deep shrink-0 mt-1" />
@@ -514,12 +420,10 @@ function AppRasstavanie() {
             <div>
               <Eyebrow className="text-leaf">Ваш следующий шаг</Eyebrow>
               <h2 className="text-[32px] md:text-[52px] leading-[1.2] my-3 md:my-6 text-white">
-                Необязательно переживать расставание в одиночку
+                Необязательно переживать расставание или развод в одиночку
               </h2>
               <p className="text-[17px] md:text-[18px] text-[#b8d8d8] mb-7 max-w-[520px] leading-[1.6]">
-                Возможно, вы уже многое перепробовали, чтобы почувствовать себя лучше.
-                Если переживания продолжают беспокоить, вы можете обсудить их с психологом.
-                Иногда первый шаг — просто рассказать о том, что происходит внутри.
+                Если вам трудно отпустить прошлое и справиться с душевной болью, вы можете обратиться за профессиональной психологической помощью.
               </p>
               <div className="flex flex-wrap items-center gap-x-2 gap-y-2 text-base md:text-[16px] text-[#b8d8d8] mb-7">
                 <span className="inline-flex items-center gap-1.5">
@@ -571,7 +475,7 @@ function AppRasstavanie() {
 
       <BookingModal open={formOpen} onClose={() => setFormOpen(false)} />
 
-      {/* Analytics: Meta Pixel — PageView in index.html, ViewContent on load, Lead on Telegram click (NOT Purchase). Purchase fires only after confirmed payment, which happens off-site in Telegram; if server-side confirmation becomes available, fire fbq('track','Purchase',{value:19,currency:'USD'}) from that callback. */}
+      {/* Analytics: Meta Pixel — PageView in index.html, ViewContent on load, Lead on form open (NOT Purchase). */}
       <script
         dangerouslySetInnerHTML={{
           __html: `
