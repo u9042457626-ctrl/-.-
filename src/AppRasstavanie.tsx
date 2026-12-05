@@ -153,15 +153,9 @@ function AppRasstavanie() {
             <span className="flex h-9 w-9 md:h-10 md:w-10 shrink-0 items-center justify-center overflow-hidden rounded-full bg-sage">
               <img
                 src="/images/Минималистичныи_зеленыи_логотип_с_лотосом.webp"
-                alt="Логотип Пространства психологии"
+                alt="Пространство психологии — логотип"
                 className="h-full w-full object-cover"
               />
-            </span>
-            <span className="font-sans text-lg md:text-xl font-bold leading-tight truncate">
-              Пространство психологии
-              <span className="hidden sm:block font-sans text-[11px] tracking-[0.16em] uppercase text-muted mt-0.5">
-                Психологическое сообщество
-              </span>
             </span>
           </a>
           <div className="flex items-center gap-1.5 md:gap-2 shrink-0">
@@ -194,7 +188,6 @@ function AppRasstavanie() {
         <section ref={heroRef} className="hero-section relative overflow-hidden py-12 md:py-16">
           <div className="w-full max-w-[1160px] mx-auto px-6 grid md:grid-cols-[1.05fr_0.95fr] gap-8 md:gap-[6%] items-center">
             <div className="order-1 md:order-1 reveal">
-              <Eyebrow className="hidden md:block">Пространство психологии</Eyebrow>
               <h1 className="text-[32px] md:text-[56px] leading-[1.15] my-4 md:my-5">
                 Психолог после расставания или развода — онлайн
               </h1>
