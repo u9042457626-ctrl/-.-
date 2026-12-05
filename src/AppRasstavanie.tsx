@@ -3,7 +3,7 @@ import type { ReactNode, MouseEvent } from "react";
 import { ArrowUpRight, Instagram, Send, ShieldCheck, Clock, Users, Compass, Heart, Lock, CircleHelp as HelpCircle, CircleDollarSign, Wind, Sun } from "lucide-react";
 import { BookingModal } from "./BookingModal";
 
-const TG_LINK = "https://t.me/prostranstvopsihologii1_bot";
+const TG_LINK = "https://t.me/prostranstvo_psihologii";
 const INSTAGRAM_LINK = "https://www.instagram.com/prostranstvo_psihologii/";
 
 const heroImg =
