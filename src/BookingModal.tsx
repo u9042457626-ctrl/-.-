@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import type { FormEvent } from "react";
 import { Send, X, Check } from "lucide-react";
 
-const CONTACT_METHODS = ["MAX", "Telegram", "WhatsApp", "Телефонный звонок"] as const;
+const CONTACT_METHODS = ["Telegram", "WhatsApp", "Телефонный звонок", "MAX"] as const;
 type ContactMethod = (typeof CONTACT_METHODS)[number];
 
 function getUtm(): Record<string, string> {
@@ -14,7 +14,7 @@ function getUtm(): Record<string, string> {
 }
 
 export function BookingModal({ open, onClose }: { open: boolean; onClose: () => void }) {
-  const [contactMethod, setContactMethod] = useState<ContactMethod | "">("");
+  const [contactMethod, setContactMethod] = useState<ContactMethod | "">("Telegram");
   const [name, setName] = useState("");
   const [phone, setPhone] = useState("");
   const [comment, setComment] = useState("");
@@ -24,6 +24,7 @@ export function BookingModal({ open, onClose }: { open: boolean; onClose: () => 
 
   useEffect(() => {
     if (!open) return;
+    setContactMethod("Telegram");
     document.body.style.overflow = "hidden";
     const onKey = (e: KeyboardEvent) => {
       if (e.key === "Escape") onClose();
