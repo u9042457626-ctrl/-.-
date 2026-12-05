@@ -18,7 +18,6 @@ export function BookingModal({ open, onClose }: { open: boolean; onClose: () => 
   const [name, setName] = useState("");
   const [phone, setPhone] = useState("");
   const [comment, setComment] = useState("");
-  const [consent, setConsent] = useState(false);
   const [sending, setSending] = useState(false);
   const [error, setError] = useState("");
   const dialogRef = useRef<HTMLDivElement>(null);
@@ -53,10 +52,6 @@ export function BookingModal({ open, onClose }: { open: boolean; onClose: () => 
     }
     if (phone.trim().length < 5) {
       setError("Укажите ваш номер телефона");
-      return;
-    }
-    if (!consent) {
-      setError("Подтвердите согласие на обработку персональных данных");
       return;
     }
 
@@ -196,18 +191,6 @@ export function BookingModal({ open, onClose }: { open: boolean; onClose: () => 
               placeholder="Например, удобное время для звонка"
               className="w-full border-2 border-line rounded-[3px] bg-cream/50 px-4 py-3 text-base text-ink placeholder:text-muted/60 focus:outline-none focus:border-deep transition-colors resize-y"
             />
-          </label>
-
-          <label className="flex items-start gap-3 cursor-pointer">
-            <input
-              type="checkbox"
-              checked={consent}
-              onChange={(e) => setConsent(e.target.checked)}
-              className="mt-1 h-5 w-5 shrink-0 accent-[#0D6E6C] cursor-pointer"
-            />
-            <span className="text-[13px] leading-[1.55] text-muted">
-              Я даю согласие на обработку моих персональных данных для обратной связи по заявке
-            </span>
           </label>
 
           {error && (
