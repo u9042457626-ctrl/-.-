@@ -23,6 +23,7 @@
 - No personal-data consent checkbox (explicitly removed); submission requires no extra clicks beyond required fields.
 - Avoid text-heavy layout; page overload with copy is explicitly undesirable.
 - Success flow redirects to dedicated `/thanks` page (exact user-supplied copy); fires Meta Pixel custom event and preserves UTM params in URL.
+- Unified typography scale (per explicit user requirement): body text sized to the community-block reference — 16 px mobile / 18 px desktop — applied to card texts, bullets, step texts, explanations, final text; section headings sized to the «Узнаёте себя?» reference. First screen, buttons, pricing styling, texts, and card count remain untouched.
 
 ## Decisions, constraints & rationale
 
@@ -31,6 +32,7 @@
 - Telegram message format: source mark «Расставание / Развод», name, phone, contact method, comment, date/time, plus page URL and UTM tags when present.
 - Double-submit prevented (button disabled during send); no success indication on error.
 - Constraint: changes apply only to this universal site; the separate Yandex Direct divorce site is off-limits.
+- Constraint: font-size unification is purely visual — no copy edits, no structural changes; form, Telegram, `/thanks`, and analytics untouched.
 - Lesson: when user asks to remove an element "from the main page", clarify whether it applies to site-wide elements (header) — removal was scoped to hero only.
 
 ## Open questions & assumptions
