@@ -4,7 +4,7 @@
 
 - Single-page React landing: psychological help after breakup/divorce; link placed in Instagram profile header, so page must work as a universal mobile-first entry point.
 - Audience: Russian-speaking people seeking post-breakup support; sensitive context → privacy-focused copy.
-- Pricing/positioning: online consultation, 60 minutes, **50 белорусских рублей (BYN)** (updated from $19), money-back guarantee preserved.
+- Pricing/positioning: online consultation, 60 minutes, **50 белорусских рублей (BYN)**, money-back guarantee preserved.
 - Booking form on-site; leads flow into the existing Telegram bot → existing Telegram channel (shared with a separate divorce site for Yandex Direct, which must not be modified).
 
 ## Brand personality & voice
@@ -20,7 +20,7 @@
 - Price shown in: hero, pricing block, final block, footer, and meta/OG description — keep all in sync on any price change.
 - All CTAs: «Записаться на консультацию»; all submit buttons open the booking form modal.
 - Header social icons: Telegram and Instagram both link to t.me/prostranstvo_psihologii (user's profile, not the bot).
-- Form fields in fixed order: contact-method radio (MAX, Telegram, WhatsApp, Телефонный звонок; none preselected), consent note, name (required), phone (required), comment (optional), submit «Отправить заявку».
+- Form fields in fixed order: contact-method radio (Telegram, WhatsApp, Телефонный звонок, MAX; MAX moved last), **Telegram preselected by default on every form open**; then consent note, name (required), phone (required), comment (optional), submit «Отправить заявку».
 - No personal-data consent checkbox; submission requires no extra clicks beyond required fields.
 - Avoid text-heavy layout; page overload with copy is explicitly undesirable.
 - Success flow redirects to dedicated `/thanks` page (exact user-supplied copy).
@@ -29,7 +29,7 @@
 ## Decisions, constraints & rationale
 
 - Framework: Vite + React; React Router for `/thanks`.
-- Analytics: Meta Pixel (ID `1133814482611505`) in the shared template — PageView on main page and `/thanks`; noscript fallback; custom thank-you event retained; not duplicated in React. Price event now sends value `50 BYN` (currency switched from USD to BYN alongside price change).
+- Analytics: Meta Pixel (ID `1133814482611505`) in the shared template — PageView on main page and `/thanks`; noscript fallback; custom thank-you event retained; not duplicated in React. Price event sends value `50 BYN`.
 - Submissions via server-side function (Supabase edge function): lead stored in DB, forwarded to Telegram; bot token in server-side secrets, never exposed to browser.
 - Telegram message format: source mark «Расставание / Развод», name, phone, contact method, comment, date/time, page URL and UTM tags when present.
 - Double-submit prevented (button disabled during send); no success indication on error.
