@@ -241,12 +241,12 @@ function AppRasstavanie() {
                     <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-sage font-sans text-base font-bold tabular-nums text-deep leading-none">
                       {String(i + 1).padStart(2, "0")}
                     </span>
-                    <h3 className="text-[20px] md:text-[22px] leading-[1.35] m-0">{title}</h3>
+                    <h3 className="text-base md:text-[18px] leading-[1.5] m-0">{title}</h3>
                   </div>
                 </article>
               ))}
             </div>
-            <p className="font-sans text-[24px] md:text-[30px] font-semibold leading-[1.4] text-deep mt-10 max-w-[860px] mx-auto text-center">
+            <p className="font-sans text-base md:text-[18px] font-semibold leading-[1.6] text-deep mt-10 max-w-[860px] mx-auto text-center">
               Даже если отношения закончились, эмоциональная связь с близким человеком может сохраняться долгое время.
             </p>
           </div>
@@ -283,7 +283,7 @@ function AppRasstavanie() {
                   <span className="flex h-11 w-11 md:h-12 md:w-12 shrink-0 items-center justify-center rounded-full bg-sage text-deep">
                     <d.icon className="w-5 h-5 md:w-6 md:h-6" strokeWidth={1.5} />
                   </span>
-                  <h3 className="text-[18px] md:text-[20px] leading-[1.4] m-0">{d.text}</h3>
+                  <h3 className="text-base md:text-[18px] leading-[1.5] m-0">{d.text}</h3>
                 </article>
               ))}
             </div>
@@ -308,13 +308,13 @@ function AppRasstavanie() {
                     <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-sage font-sans text-base font-bold tabular-nums text-deep leading-none">
                       {s.num}
                     </span>
-                    <h3 className="text-[20px] md:text-[20px] leading-[1.35] m-0">{s.title}</h3>
+                    <h3 className="text-base md:text-[18px] leading-[1.5] m-0">{s.title}</h3>
                   </div>
-                  <p className="text-base md:text-[16px] text-muted m-0 leading-[1.6]">{s.text}</p>
+                  <p className="text-base md:text-[18px] text-muted m-0 leading-[1.6]">{s.text}</p>
                 </article>
               ))}
             </div>
-            <p className="font-sans text-[20px] md:text-[26px] font-medium leading-[1.45] text-deep mt-10 max-w-[700px] mx-auto text-center">
+            <p className="font-sans text-base md:text-[18px] font-medium leading-[1.6] text-deep mt-10 max-w-[700px] mx-auto text-center">
               Вам не нужно заранее готовиться к консультации или знать, с чего начать разговор.
             </p>
             <div className="text-center mt-10">
@@ -348,7 +348,7 @@ function AppRasstavanie() {
                     <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-sage text-deep mt-0.5">
                       <p.icon className="w-4 h-4" strokeWidth={1.5} />
                     </span>
-                    <span className="text-base md:text-[16px] text-muted leading-[1.6]">{p.text}</span>
+                    <span className="text-base md:text-[18px] text-muted leading-[1.6]">{p.text}</span>
                   </div>
                 ))}
               </div>
@@ -401,8 +401,8 @@ function AppRasstavanie() {
                     <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-sage font-sans text-base font-bold tabular-nums text-deep leading-none">
                       {s.num}
                     </span>
-                    <h3 className="text-[20px] md:text-[20px] leading-[1.35] m-0">{s.title}</h3>
-                    <p className="text-base md:text-[16px] text-muted m-0 leading-[1.6]">{s.text}</p>
+                    <h3 className="text-base md:text-[18px] leading-[1.5] m-0">{s.title}</h3>
+                    <p className="text-base md:text-[18px] text-muted m-0 leading-[1.6]">{s.text}</p>
                   </div>
                 </div>
               ))}
@@ -421,10 +421,10 @@ function AppRasstavanie() {
               <h2 className="text-[32px] md:text-[52px] leading-[1.2] my-3 md:my-6 text-white">
                 Необязательно переживать расставание или развод в одиночку
               </h2>
-              <p className="text-[17px] md:text-[18px] text-[#b8d8d8] mb-7 max-w-[520px] leading-[1.6]">
+              <p className="text-base md:text-[18px] text-[#b8d8d8] mb-7 max-w-[520px] leading-[1.6]">
                 Если вам трудно отпустить прошлое и справиться с душевной болью, вы можете обратиться за профессиональной психологической помощью.
               </p>
-              <div className="flex flex-wrap items-center gap-x-2 gap-y-2 text-base md:text-[16px] text-[#b8d8d8] mb-7">
+              <div className="flex flex-wrap items-center gap-x-2 gap-y-2 text-base md:text-[18px] text-[#b8d8d8] mb-7">
                 <span className="inline-flex items-center gap-1.5">
                   Онлайн · 60 минут · 19 $
                 </span>
