@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import type { FormEvent } from "react";
 import { Send, X, Check } from "lucide-react";
 
-const CONTACT_METHODS = ["Telegram", "WhatsApp", "Телефонный звонок", "MAX"] as const;
+const CONTACT_METHODS = ["Telegram", "WhatsApp", "MAX", "Телефонный звонок"] as const;
 type ContactMethod = (typeof CONTACT_METHODS)[number];
 
 function getUtm(): Record<string, string> {
