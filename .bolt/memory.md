@@ -20,6 +20,7 @@
 - Price shown in: hero, pricing block, final block, footer, and meta/OG description — keep all in sync on any price change.
 - All CTAs: «Записаться на консультацию»; all submit buttons open the booking form modal.
 - Header social icons: Telegram and Instagram both link to t.me/prostranstvo_psihologii (user's profile, not the bot).
+- Hero benefit icons («Онлайн · 60 минут», price, guarantee): on **mobile** replaced with simple checkmarks; original icons kept on tablet/desktop.
 - Form fields in fixed order: contact-method radio — messenger group first (**Telegram, WhatsApp, MAX**), then **Телефонный звонок** last; **Telegram preselected by default on every form open**; then consent note, name (required), phone (required), comment (optional), submit «Отправить заявку».
 - No personal-data consent checkbox; submission requires no extra clicks beyond required fields.
 - Avoid text-heavy layout; page overload with copy is explicitly undesirable.
@@ -36,6 +37,7 @@
 - Double-submit prevented (button disabled during send); no success indication on error.
 - Constraint: changes apply only to this universal site; the separate Yandex Direct divorce site is off-limits.
 - Lesson: "remove from the main page" may need clarification for site-wide elements (header) — previous removal was scoped to hero only. Similarly, alignment/styling requests should be applied consistently across all analogous blocks.
+- Lesson: "remove X" may mean "replace with a simpler element" (icons → checkmarks) and can be scoped to a breakpoint (mobile only) — keep original version on other breakpoints.
 - Pattern: honor exact supplied copy verbatim; avoid touching sizes/styling unless told.
 - Ordering principle: group messengers together in UI lists (MAX belongs with Telegram/WhatsApp, before phone call option).
 
