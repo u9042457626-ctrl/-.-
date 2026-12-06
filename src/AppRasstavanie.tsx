@@ -235,13 +235,13 @@ function AppRasstavanie() {
               {states.map((title, i) => (
                 <article
                   key={title}
-                  className={`botanical-card relative flex items-center justify-center sm:justify-start bg-cream p-6 md:p-8 border border-line min-h-[110px] reveal reveal-delay-${(i % 4) + 1}`} 
+                  className={`botanical-card flex items-center bg-cream p-6 md:p-8 border border-line min-h-[110px] reveal reveal-delay-${(i % 4) + 1}`} 
                 >
-                  <div className="w-full flex items-center justify-center sm:justify-start">
-                    <span className="absolute left-6 md:left-8 top-1/2 -translate-y-1/2 sm:static sm:translate-y-0 flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-sage font-sans text-base font-bold tabular-nums text-deep leading-none">
+                  <div className="w-full flex items-center gap-4">
+                    <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-sage font-sans text-base font-bold tabular-nums text-deep leading-none">
                       {String(i + 1).padStart(2, "0")}
                     </span>
-                    <h3 className="text-base md:text-[18px] leading-[1.5] text-center sm:text-left px-10 sm:px-0 m-0">{title}</h3>
+                    <h3 className="text-base md:text-[18px] leading-[1.5] text-left m-0">{title}</h3>
                   </div>
                 </article>
               ))}
