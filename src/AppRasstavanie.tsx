@@ -1,6 +1,6 @@
 import { useState, useEffect, useRef } from "react";
 import type { ReactNode, MouseEvent } from "react";
-import { ArrowUpRight, Instagram, Send, ShieldCheck, Clock, Users, Compass, Heart, Lock, CircleHelp as HelpCircle, CircleDollarSign, Wind, Sun } from "lucide-react";
+import { ArrowUpRight, Instagram, Send, ShieldCheck, Clock, Users, Lock, CircleDollarSign } from "lucide-react";
 import { BookingModal } from "./BookingModal";
 
 const TG_LINK = "https://t.me/prostranstvo_psihologii";
@@ -25,12 +25,12 @@ const states = [
 
 // Block 4 — how a psychologist can help
 const helpDirections = [
-  { icon: Wind, text: "Справиться с душевной болью и тревогой" },
-  { icon: Heart, text: "Разобраться в своих чувствах и переживаниях" },
-  { icon: HelpCircle, text: "Понять, почему так трудно отпустить прошлое" },
-  { icon: ShieldCheck, text: "Справиться с обидой и чувством вины" },
-  { icon: Sun, text: "Восстановить самооценку и уверенность в себе" },
-  { icon: Compass, text: "Постепенно вернуться к полноценной жизни" },
+  "Справиться с душевной болью и тревогой",
+  "Разобраться в своих чувствах и переживаниях",
+  "Понять, почему так трудно отпустить прошлое",
+  "Справиться с обидой и чувством вины",
+  "Восстановить самооценку и уверенность в себе",
+  "Постепенно вернуться к полноценной жизни",
 ];
 
 // Block 5 — how the consultation goes
@@ -275,15 +275,15 @@ function AppRasstavanie() {
               </h2>
             </div>
             <div className="mt-10 space-y-3.5 max-w-[760px] mx-auto">
-              {helpDirections.map((d, i) => (
+              {helpDirections.map((text, i) => (
                 <article
-                  key={d.text}
+                  key={text}
                   className={`help-item flex items-center gap-4 md:gap-5 bg-cream p-5 md:p-6 border border-line rounded-[3px] reveal reveal-delay-${(i % 4) + 1}`}
                 >
-                  <span className="flex h-11 w-11 md:h-12 md:w-12 shrink-0 items-center justify-center rounded-full bg-sage text-deep">
-                    <d.icon className="w-5 h-5 md:w-6 md:h-6" strokeWidth={1.5} />
+                  <span className="flex h-11 w-11 md:h-12 md:w-12 shrink-0 items-center justify-center rounded-full bg-sage font-sans text-base font-bold tabular-nums text-deep">
+                    {String(i + 1).padStart(2, "0")}
                   </span>
-                  <h3 className="text-base md:text-[18px] leading-[1.5] m-0">{d.text}</h3>
+                  <h3 className="text-base md:text-[18px] leading-[1.5] m-0">{text}</h3>
                 </article>
               ))}
             </div>
