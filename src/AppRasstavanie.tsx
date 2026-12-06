@@ -191,10 +191,10 @@ function AppRasstavanie() {
 
       <main>
         {/* 1. Hero */}
-        <section ref={heroRef} className="hero-section relative overflow-hidden py-12 md:py-16">
+        <section ref={heroRef} className="hero-section relative overflow-hidden pt-2 pb-12 md:py-16">
           <div className="w-full max-w-[1160px] mx-auto px-6 grid md:grid-cols-[1.05fr_0.95fr] gap-8 md:gap-[6%] items-center">
             <div className="order-1 md:order-1 reveal">
-              <h1 className="text-[32px] md:text-[56px] leading-[1.15] my-4 md:my-5">
+              <h1 className="text-[32px] md:text-[56px] leading-[1.15] mt-2 mb-4 md:my-5">
                 Психолог после расставания или развода — онлайн
               </h1>
               <p className="text-lg leading-[1.6] text-body max-w-[530px] mb-3">
