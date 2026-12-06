@@ -360,7 +360,7 @@ function AppRasstavanie() {
         <section className="price-section relative overflow-hidden py-14 md:py-24">
           <div className="w-full max-w-[760px] mx-auto px-6 text-center">
             <div className="mt-8 p-8 md:p-12 bg-paper border border-line shadow-[0_22px_65px_#0a3d3c18] reveal">
-              <div className="font-sans font-bold tabular-nums tracking-[-0.02em] text-[58px] md:text-[64px] leading-[1.1] text-deep my-4">
+              <div className="font-sans font-bold tabular-nums tracking-[-0.02em] text-[30px] md:text-[64px] leading-[1.2] text-deep my-4">
                 50 белорусских рублей
               </div>
               <p className="font-sans text-2xl md:text-2xl font-semibold text-ink mb-2">
