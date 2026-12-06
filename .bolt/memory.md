@@ -25,6 +25,7 @@
 - Avoid text-heavy layout; page overload with copy is explicitly undesirable.
 - Success flow redirects to dedicated `/thanks` page (exact user-supplied copy).
 - Unified typography scale: body 16 px mobile / 18 px desktop; section headings sized to «Узнаёте себя?» reference.
+- **Unified card alignment site-wide:** in all card blocks («Узнаёте себя?», «Чем поможет психолог?», etc.) text is vertically centered in the card but left-aligned horizontally, with text starting after the number/icon — «Чем поможет психолог?» is the reference block.
 
 ## Decisions, constraints & rationale
 
@@ -34,7 +35,7 @@
 - Telegram message format: source mark «Расставание / Развод», name, phone, contact method, comment, date/time, page URL and UTM tags when present.
 - Double-submit prevented (button disabled during send); no success indication on error.
 - Constraint: changes apply only to this universal site; the separate Yandex Direct divorce site is off-limits.
-- Lesson: "remove from the main page" may need clarification for site-wide elements (header) — previous removal was scoped to hero only.
+- Lesson: "remove from the main page" may need clarification for site-wide elements (header) — previous removal was scoped to hero only. Similarly, alignment/styling requests should be applied consistently across all analogous blocks.
 - Pattern: honor exact supplied copy verbatim; avoid touching sizes/styling unless told.
 - Ordering principle: group messengers together in UI lists (MAX belongs with Telegram/WhatsApp, before phone call option).
 
