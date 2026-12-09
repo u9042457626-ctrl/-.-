@@ -26,24 +26,26 @@
 - Avoid text-heavy layout; page overload with copy is explicitly undesirable.
 - Success flow redirects to dedicated `/thanks` page (exact user-supplied copy).
 - Unified typography scale: body 16 px mobile / 18 px desktop; section headings sized to «Узнаёте себя?» reference.
-- **Unified card alignment site-wide:** in all card blocks («Узнаёте себя?», «Чем поможет психолог?», etc.) text is vertically centered in the card but left-aligned horizontally, with text starting after the number/icon — «Чем поможет психолог?» is the reference block.
+- **Unified card alignment site-wide:** text vertically centered but left-aligned horizontally in all card blocks, starting after the number/icon — «Чем поможет психолог?» is the reference block.
 
 ## Decisions, constraints & rationale
 
 - Framework: Vite + React; React Router for `/thanks`.
-- Analytics: Meta Pixel (ID `1133814482611505`) in the shared template — PageView on main page and `/thanks`; noscript fallback; custom thank-you event retained; not duplicated in React. Price event sends value `50 BYN`.
+- Analytics:
+  - Yandex Metrika counter **ID 114891582** added in the shared template (main page + `/thanks`), with Webvisor, clickmap, ecommerce dataLayer, accurateTrackBounce, trackLinks, ssr:true, and noscript fallback.
+  - Meta Pixel (ID `1133814482611505`) in the same shared template — PageView on main and `/thanks`; noscript fallback; custom thank-you event retained; not duplicated in React. Price event sends value `50 BYN`.
 - Submissions via server-side function (Supabase edge function): lead stored in DB, forwarded to Telegram; bot token in server-side secrets, never exposed to browser.
 - Telegram message format: source mark «Расставание / Развод», name, phone, contact method, comment, date/time, page URL and UTM tags when present.
 - Double-submit prevented (button disabled during send); no success indication on error.
 - Constraint: changes apply only to this universal site; the separate Yandex Direct divorce site is off-limits.
-- Lesson: "remove from the main page" may need clarification for site-wide elements (header) — previous removal was scoped to hero only. Similarly, alignment/styling requests should be applied consistently across all analogous blocks.
+- Lesson: "remove from the main page" may need clarification for site-wide elements (header) — previous removal was scoped to hero only. Alignment/styling requests should be applied consistently across all analogous blocks.
 - Lesson: "remove X" may mean "replace with a simpler element" (icons → checkmarks) and can be scoped to a breakpoint (mobile only) — keep original version on other breakpoints.
-- Pattern: honor exact supplied copy verbatim; avoid touching sizes/styling unless told.
+- Pattern: honor exact supplied copy/code verbatim; avoid touching sizes/styling unless told. User supplies analytics snippets directly — install them as given in the shared template.
 - Ordering principle: group messengers together in UI lists (MAX belongs with Telegram/WhatsApp, before phone call option).
 
 ## Open questions & assumptions
 
 - Blocked on user: Telegram bot token (@BotFather) and channel ID (bot must be channel admin) — needed to finish connection and send a test lead.
-- Not yet verified: end-to-end delivery of a test message to the channel; Pixel firing correctly on live pages.
-- Assumption: same bot/channel as the separate divorce site; no new bot/channel to be created.
+- Not yet verified: end-to-end delivery of a test message to the channel; Pixel firing correctly; Yandex Metrika counter working (owner should verify visits in Metrika dashboard).
+- Assumption: same bot/channel as the separate divorce site; no new bot/channel to be created. Metrika counter 114891582 is intended for this site only (separate from the divorce site's setup).
 - Assumption: pricing in BYN applies to all audiences (page previously showed USD).
