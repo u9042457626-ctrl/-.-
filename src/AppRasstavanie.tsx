@@ -137,6 +137,14 @@ function AppRasstavanie() {
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
+  useEffect(() => {
+    const hash = window.location.hash;
+    if (!hash || hash === "#top") return;
+    const el = document.getElementById(hash.slice(1));
+    if (!el) return;
+    requestAnimationFrame(() => el.scrollIntoView({ behavior: "smooth", block: "start" }));
+  }, []);
+
   function openFormAndTrack(e?: MouseEvent) {
     e?.preventDefault();
     if (typeof fbq !== "undefined") {
@@ -229,7 +237,7 @@ function AppRasstavanie() {
         </section>
 
         {/* 2. Узнаёте себя? */}
-        <section className="editorial-section relative overflow-hidden bg-paper py-14 md:py-24">
+        <section id="symptoms" className="editorial-section relative overflow-hidden bg-paper py-14 md:py-24 scroll-mt-4 md:scroll-mt-20">
           <div className="w-full max-w-[1160px] mx-auto px-6">
             <h2 className="text-[32px] md:text-[52px] leading-[1.2] my-3 md:my-6 max-w-[700px] mx-auto text-center">
               Узнаёте себя?
@@ -256,7 +264,7 @@ function AppRasstavanie() {
         </section>
 
         {/* 3. Почему после разрыва отношений так трудно? — компактный блок */}
-        <section className="reasons-section relative overflow-hidden py-14 md:py-24">
+        <section id="reasons" className="reasons-section relative overflow-hidden py-14 md:py-24 scroll-mt-4 md:scroll-mt-20">
           <div className="w-full max-w-[700px] mx-auto px-6 text-center">
             <h2 className="text-[32px] md:text-[52px] leading-[1.2] my-3 md:my-6">
               Почему после разрыва отношений так трудно?
@@ -270,7 +278,7 @@ function AppRasstavanie() {
         </section>
 
         {/* 4. Чем поможет психолог? */}
-        <section className="help-section relative overflow-hidden bg-paper py-14 md:py-24">
+        <section id="help" className="help-section relative overflow-hidden bg-paper py-14 md:py-24 scroll-mt-4 md:scroll-mt-20">
           <div className="w-full max-w-[1160px] mx-auto px-6">
             <div className="text-center max-w-[700px] mx-auto">
               <h2 className="text-[32px] md:text-[52px] leading-[1.2] my-3 md:my-6">
@@ -294,7 +302,7 @@ function AppRasstavanie() {
         </section>
 
         {/* 5. Как проходит консультация? */}
-        <section className="steps-section relative overflow-hidden py-14 md:py-24">
+        <section id="consultation" className="steps-section relative overflow-hidden py-14 md:py-24 scroll-mt-4 md:scroll-mt-20">
           <div className="w-full max-w-[1160px] mx-auto px-6">
             <div className="text-center max-w-[700px] mx-auto">
               <h2 className="text-[32px] md:text-[52px] leading-[1.2] my-3 md:my-6">
@@ -327,7 +335,7 @@ function AppRasstavanie() {
         </section>
 
         {/* 6. Пространство психологии — сообщество */}
-        <section className="portrait-section relative overflow-hidden py-14 md:py-24">
+        <section id="about" className="portrait-section relative overflow-hidden py-14 md:py-24 scroll-mt-4 md:scroll-mt-20">
           <div className="w-full max-w-[1160px] mx-auto px-6 grid md:grid-cols-[0.85fr_1.15fr] gap-8 md:gap-[7%] items-center">
             <div className="image-frame h-[340px] md:h-[500px] bg-[#bedede] overflow-hidden">
               <img
@@ -360,7 +368,7 @@ function AppRasstavanie() {
         </section>
 
         {/* 7. Стоимость консультации */}
-        <section className="price-section relative overflow-hidden py-14 md:py-24">
+        <section id="price" className="price-section relative overflow-hidden py-14 md:py-24 scroll-mt-4 md:scroll-mt-20">
           <div className="w-full max-w-[760px] mx-auto px-6 text-center">
             <div className="mt-8 p-8 md:p-12 bg-paper border border-line shadow-[0_22px_65px_#0a3d3c18] reveal">
               <div className="font-sans font-bold tabular-nums tracking-[-0.02em] text-[30px] md:text-[64px] leading-[1.2] text-deep my-4">
@@ -374,7 +382,7 @@ function AppRasstavanie() {
               </p>
               <CTAButton onOpenForm={() => openFormAndTrack()}>Записаться на консультацию</CTAButton>
             </div>
-            <div className="mt-6 flex gap-4 text-left bg-sage p-7 md:p-8 items-start">
+            <div id="guarantee" className="mt-6 flex gap-4 text-left bg-sage p-7 md:p-8 items-start scroll-mt-4 md:scroll-mt-20">
               <ShieldCheck className="w-8 h-8 text-deep shrink-0 mt-1" />
               <div>
                 <h3 className="text-[22px] md:text-[28px] leading-[1.3] mb-3">Гарантия возврата денег</h3>
@@ -387,7 +395,7 @@ function AppRasstavanie() {
         </section>
 
         {/* 8. Как записаться на консультацию? */}
-        <section className="soft-section relative overflow-hidden bg-cream py-14 md:py-24">
+        <section id="booking" className="soft-section relative overflow-hidden bg-cream py-14 md:py-24 scroll-mt-4 md:scroll-mt-20">
           <div className="w-full max-w-[900px] mx-auto px-6">
             <div className="text-center">
               <h2 className="text-[32px] md:text-[52px] leading-[1.2] my-3 md:my-6">
