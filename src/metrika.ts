@@ -5,7 +5,7 @@ declare global {
   }
 }
 
-const COUNTER_ID = 114891582;
+const COUNTER_ID = 114996047;
 
 export function ymHit(url: string, title?: string, referer?: string) {
   if (typeof window.ym === "function") {
