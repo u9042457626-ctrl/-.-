@@ -195,7 +195,7 @@ function AppRasstavanie() {
           <div className="w-full max-w-[1160px] mx-auto px-6 grid md:grid-cols-[1.05fr_0.95fr] gap-8 md:gap-[6%] items-center">
             <div className="order-1 md:order-1 reveal">
               <h1 className="text-[32px] md:text-[56px] leading-[1.15] mt-2 mb-4 md:my-5">
-                Психолог после расставания или развода — онлайн
+                Психолог после расставания — онлайн
               </h1>
               <p className="text-lg leading-[1.6] text-body max-w-[530px] mb-3">
                 Поможем справиться с душевной болью, отпустить прошлое и вернуть внутреннее спокойствие.
@@ -422,7 +422,7 @@ function AppRasstavanie() {
             <div>
               <Eyebrow className="text-leaf">Ваш следующий шаг</Eyebrow>
               <h2 className="text-[32px] md:text-[52px] leading-[1.2] my-3 md:my-6 text-white">
-                Необязательно переживать расставание или развод в одиночку
+                Необязательно переживать расставание в одиночку
               </h2>
               <p className="text-base md:text-[18px] text-[#b8d8d8] mb-7 max-w-[520px] leading-[1.6]">
                 Если вам трудно отпустить прошлое и справиться с душевной болью, вы можете обратиться за профессиональной психологической помощью.
