@@ -1,8 +1,10 @@
 import { useEffect } from "react";
 import { CheckCircle2, ArrowLeft } from "lucide-react";
+import { ymHit } from "./metrika";
 
 export function ThankYouPage() {
   useEffect(() => {
+    ymHit(window.location.href, document.title);
     if (typeof fbq !== "undefined") {
       fbq("trackCustom", "ThankYouPageVisit", { content_name: "Rasstavanie" });
     }

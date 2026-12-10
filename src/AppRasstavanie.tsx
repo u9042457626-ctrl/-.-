@@ -2,6 +2,7 @@ import { useState, useEffect, useRef } from "react";
 import type { ReactNode, MouseEvent } from "react";
 import { ArrowUpRight, Instagram, Send, ShieldCheck, Clock, Users, Lock, CircleDollarSign, Check } from "lucide-react";
 import { BookingModal } from "./BookingModal";
+import { ymHit } from "./metrika";
 
 const TG_LINK = "https://t.me/prostranstvo_psihologii";
 const INSTAGRAM_LINK = "https://www.instagram.com/prostranstvo_psihologii/";
@@ -135,6 +136,10 @@ function AppRasstavanie() {
     window.addEventListener("scroll", onScroll, { passive: true });
     onScroll();
     return () => window.removeEventListener("scroll", onScroll);
+  }, []);
+
+  useEffect(() => {
+    ymHit(window.location.href, document.title);
   }, []);
 
   useEffect(() => {
