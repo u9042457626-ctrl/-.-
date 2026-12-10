@@ -24,32 +24,36 @@
 - Header social icons (Telegram, Instagram) → t.me/prostranstvo_psihologii (profile, not bot).
 - Hero benefit icons: checkmarks on mobile, original icons on tablet/desktop.
 - Form fixed order: contact-method radio (Telegram, WhatsApp, MAX; **Telegram preselected each open**), then Телефонный звонок, consent note, name (required), phone (required), comment (optional), submit «Отправить заявку». No personal-data checkbox.
-- Success flow redirects to `/thanks` (exact user-supplied copy).
+- Success flow redirects to `/thanks` (exact user-supplied copy) via full page reload (`window.location.href`).
 - Typography: body 16 px mobile / 18 px desktop; headings sized to «Узнаёте себя?» reference.
 - Card alignment site-wide: text vertically centered, left-aligned, starting after number/icon («Чем поможет психолог?» is reference).
-- **Anchor navigation:** all 8 sections carry ids — `#symptoms` (Узнаёте себя?), `#reasons`, `#help`, `#consultation`, `#about`, `#price`, `#guarantee`, `#booking`. Smooth scroll implemented; sticky header offset handled; works for initial load with hash and in-page navigation; no design/text changes.
+- **Anchor navigation:** all 8 sections carry ids — `#symptoms` (Узнаёте себя?), `#reasons`, `#help`, `#consultation`, `#about`, `#price`, `#guarantee`, `#booking`. Smooth scroll implemented; sticky header offset handled; works for initial load with hash and in-page navigation.
 
 ## Decisions, constraints & rationale
 
 - Framework: Vite + React; React Router for `/thanks`.
-- Analytics in shared template (main + `/thanks`), installed verbatim as supplied:
-  - Yandex Metrika **ID 114891582** (Webvisor, clickmap, ecommerce dataLayer, accurateTrackBounce, trackLinks, ssr:true, noscript).
-  - Meta Pixel **1133814482611505** — PageView on main and `/thanks`; custom thank-you event; price event now `1 500 ₽` (updated from 50 BYN).
+- **Yandex Metrika (ID 114891582) — reworked for reliable goal tracking (user-reported: /thanks goal not firing):**
+  - Init changed to `defer: true` — auto pageview disabled, no duplicates, single initialization in shared template (main + `/thanks`).
+  - Dedicated helper sends `ym(ID, 'hit', URL)` manually per page load: main page on load, `/thanks` explicitly sends hit with `/thanks` — official Metrika SPA pattern.
+  - Note: `/thanks` is reached via full reload, not SPA transition, so goal failure was likely due to unreliable auto-pageview / script timing; manual `hit` makes it deterministic.
+- Meta Pixel **1133814482611505** — unchanged; PageView on main and `/thanks`, custom thank-you event, price event `1 500 ₽`.
 - Submissions via server-side Supabase edge function: lead stored in DB, forwarded to Telegram; bot token in server secrets only.
 - Telegram message format: source mark «Источник: Расставание», name, phone, contact method, comment, date/time, URL + UTM when present.
 - Double-submit prevented (button disabled during send).
-- Constraint: changes only to this universal site; separate Yandex Direct divorce site off-limits.
-- Anchors added for Yandex Direct быстрые ссылки per explicit user list; requirement to not touch design/texts/structure/forms/Metrika — anchors were the only structural change.
+- Constraint: changes only to this universal site; separate Yandex Direct divorce site off-limits. Metrika/design/texts/form/Pixel are protected — never modify without instruction.
+- Anchors added for Yandex Direct быстрые ссылки per explicit user list; anchors were the only structural change.
 - Lesson: "remove X" can mean replace with a simpler element and may be breakpoint-scoped (icons → mobile checkmarks).
 - Lesson: copy-wide edits (topic, price) apply across all surfaces: visible text, SEO/meta/OG, final block, footer, analytics events.
 - Lesson: alignment/styling requests should be applied consistently across all analogous blocks; site-wide element changes need scope clarification.
+- Lesson: analytics goal issues in SPA → check whether navigation is full reload vs client-side; prefer explicit `hit` over auto-pageview for deterministic goal firing.
 - Pattern: honor exact supplied copy/code verbatim; don't alter sizes/styling unless told.
 - Ordering principle: group messengers together in UI lists (MAX with Telegram/WhatsApp, before phone call).
 
 ## Open questions & assumptions
 
 - Blocked on user: Telegram bot token (@BotFather) and channel ID (bot must be channel admin) to finish connection and send a test lead.
-- Not yet verified: end-to-end test message delivery; Pixel firing; Metrika counter working (owner should verify in dashboard).
+- **Metrika goal configuration (user action needed):** goal in Metrika UI must be type «Посещение страниц» with URL containing `/thanks`; if it's a «JavaScript-событие» goal, user must reconfigure. Verification: open site with `?_ym_debug=2`, check console for `/thanks` hit. Not yet confirmed by user.
+- Not yet verified: end-to-end test message delivery; Pixel firing; Metrika goals after the hit-based fix.
 - Assumption: same bot/channel as the separate divorce site; no new bot/channel. Metrika counter 114891582 is for this site only.
 - Assumption: server-side Telegram source mark change is deployed (assistant reported applied).
 - Assumption: BYN→₽ price change applies to all audiences; no currency clarification requested.
