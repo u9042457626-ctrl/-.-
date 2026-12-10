@@ -177,7 +177,7 @@ export function BookingModal({ open, onClose }: { open: boolean; onClose: () => 
               onChange={(e) => setPhone(e.target.value)}
               maxLength={30}
               autoComplete="tel"
-              placeholder="+375 (__) ___-__-__"
+              placeholder="+7 (___) ___-__-__"
               className="w-full border-2 border-line rounded-[3px] bg-cream/50 px-4 py-3 text-base text-ink placeholder:text-muted/60 focus:outline-none focus:border-deep transition-colors"
             />
           </label>
