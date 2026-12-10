@@ -24,6 +24,7 @@
 - Header social icons (Telegram, Instagram) → t.me/prostranstvo_psihologii (profile, not bot).
 - Hero benefit icons: checkmarks on mobile, original icons on tablet/desktop.
 - Form fixed order: contact-method radio (Telegram, WhatsApp, MAX; **Telegram preselected each open**), then Телефонный звонок, consent note, name (required), phone (required), comment (optional), submit «Отправить заявку». No personal-data checkbox.
+- Phone field placeholder is **Russian format: +7 (___) ___-__-__** (replaced the old +375 template); field still accepts any input — formatting is left to the visitor. Offered auto-masking (auto-insert brackets/spaces as user types) — not yet requested/confirmed.
 - Success flow redirects to `/thanks` (exact user-supplied copy) via full page reload (`window.location.href`).
 - Typography: body 16 px mobile / 18 px desktop; headings sized to «Узнаёте себя?» reference.
 - Card alignment site-wide: text vertically centered, left-aligned, starting after number/icon («Чем поможет психолог?» is reference).
@@ -46,6 +47,7 @@
 - Lesson: copy-wide edits (topic, price) apply across all surfaces: visible text, SEO/meta/OG, final block, footer, analytics events.
 - Lesson: alignment/styling requests should be applied consistently across all analogous blocks; site-wide element changes need scope clarification.
 - Lesson: analytics goal issues in SPA → check whether navigation is full reload vs client-side; prefer explicit `hit` over auto-pageview for deterministic goal firing.
+- Lesson: localization details (phone format) follow the audience's country — placeholder changed from +375 to +7 when user said landing targets Russia.
 - Pattern: honor exact supplied copy/code verbatim; don't alter sizes/styling unless told.
 - Ordering principle: group messengers together in UI lists (MAX with Telegram/WhatsApp, before phone call).
 
@@ -54,6 +56,7 @@
 - Blocked on user: Telegram bot token (@BotFather) and channel ID (bot must be channel admin) to finish connection and send a test lead.
 - **Metrika goal configuration (user action needed):** goal in Metrika UI must be type «Посещение страниц» with URL containing `/thanks`; if it's a «JavaScript-событие» goal, user must reconfigure. Verification: open site with `?_ym_debug=2`, check console for `/thanks` hit. Not yet confirmed by user.
 - Not yet verified: end-to-end test message delivery; Pixel firing; Metrika goals after the hit-based fix.
+- Pending offer: automatic phone input masking (+7 template with auto-formatting) — awaiting user decision.
 - Assumption: same bot/channel as the separate divorce site; no new bot/channel. Metrika counter 114891582 is for this site only.
 - Assumption: server-side Telegram source mark change is deployed (assistant reported applied).
 - Assumption: BYN→₽ price change applies to all audiences; no currency clarification requested.
