@@ -1,8 +1,11 @@
 import { useState, useEffect, useRef } from "react";
 import type { ReactNode, MouseEvent } from "react";
-import { ArrowUpRight, Send, ShieldCheck, Clock, Users, Lock, CircleDollarSign, Check } from "lucide-react";
+import { ArrowUpRight, MessageCircle, Send, ShieldCheck, Clock, Users, Lock, CircleDollarSign, Check } from "lucide-react";
 import { BookingModal } from "./BookingModal";
 import { ymHit } from "./metrika";
+
+const MAX_LINK =
+  "https://max.ru/u/f9LHodD0cOIKokIuWjhsXc-0eFyenee1irAqLiCcWJU3FF1zKLVIGgjhuHE";
 
 const heroImg =
   "https://images.pexels.com/photos/5253698/pexels-photo-5253698.jpeg?auto=compress&cs=tinysrgb&h=1400&w=1000";
@@ -452,21 +455,35 @@ function AppRasstavanie() {
         </div>
       </footer>
 
-      <button
-        type="button"
-        onClick={() => openFormAndTrack()}
-        aria-label="Записаться на консультацию"
-        data-event="telegram-click"
-        className={`fixed left-3 right-3 bottom-[60px] md:left-auto md:right-6 md:bottom-[72px] z-40 inline-flex items-center justify-center gap-2 cursor-pointer bg-cream text-deep hover:bg-white px-5 py-3.5 text-base md:text-[16px] font-bold tracking-[0.045em] rounded-[3px] shadow-[0_8px_30px_#0a3d3c50] ring-1 ring-deep/30 transition-all duration-300 hover:-translate-y-0.5 md:hover:-translate-y-0.5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-deep ${
+      <div
+        className={`fixed left-3 right-3 bottom-[60px] md:left-auto md:right-6 md:bottom-[72px] z-40 flex items-stretch gap-2 transition-all duration-300 ${
           showSticky
             ? "opacity-100 translate-y-0 pointer-events-auto"
             : "opacity-0 translate-y-4 pointer-events-none md:opacity-100 md:translate-y-0 md:pointer-events-auto"
         }`}
       >
-        <Send className="w-4 h-4" />
-        Записаться на консультацию
-        <ArrowUpRight className="w-4 h-4" />
-      </button>
+        <button
+          type="button"
+          onClick={() => openFormAndTrack()}
+          aria-label="Записаться на консультацию"
+          data-event="telegram-click"
+          className="flex-1 inline-flex items-center justify-center gap-2 cursor-pointer bg-cream text-deep hover:bg-white px-3.5 py-3 md:px-5 md:py-3.5 text-[15px] md:text-[16px] font-bold tracking-[0.045em] rounded-[3px] shadow-[0_8px_30px_#0a3d3c50] ring-1 ring-deep/30 transition-all duration-200 hover:-translate-y-0.5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-deep"
+        >
+          <Send className="w-4 h-4 shrink-0" />
+          Записаться на консультацию
+          <ArrowUpRight className="w-4 h-4 shrink-0" />
+        </button>
+        <a
+          href={MAX_LINK}
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="Написать в MAX"
+          className="md:hidden shrink-0 inline-flex items-center justify-center gap-2 bg-deep hover:bg-ink text-white px-4 py-3 text-[15px] font-bold tracking-[0.045em] rounded-[3px] shadow-[0_8px_30px_#0a3d3c50] ring-1 ring-deep/30 transition-all duration-200 hover:-translate-y-0.5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-deep"
+        >
+          <MessageCircle className="w-4 h-4" />
+          MAX
+        </a>
+      </div>
 
       <BookingModal open={formOpen} onClose={() => setFormOpen(false)} />
 
