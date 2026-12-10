@@ -215,7 +215,7 @@ function AppRasstavanie() {
                 </span>
                 <span className="inline-flex items-center gap-1.5">
                   <Check className="w-4 h-4 shrink-0 md:hidden" />
-                  <CircleDollarSign className="hidden md:block w-4 h-4 shrink-0" /> Стоимость консультации — 50 белорусских рублей
+                  <CircleDollarSign className="hidden md:block w-4 h-4 shrink-0" /> Стоимость консультации — 1 500 ₽
                 </span>
                 <span className="inline-flex items-center gap-1.5">
                   <Check className="w-4 h-4 shrink-0 md:hidden" />
@@ -372,7 +372,7 @@ function AppRasstavanie() {
           <div className="w-full max-w-[760px] mx-auto px-6 text-center">
             <div className="mt-8 p-8 md:p-12 bg-paper border border-line shadow-[0_22px_65px_#0a3d3c18] reveal">
               <div className="font-sans font-bold tabular-nums tracking-[-0.02em] text-[30px] md:text-[64px] leading-[1.2] text-deep my-4">
-                50 белорусских рублей
+                1 500 ₽
               </div>
               <p className="font-sans text-2xl md:text-2xl font-semibold text-ink mb-2">
                 Индивидуальная онлайн-консультация с психологом
@@ -437,7 +437,7 @@ function AppRasstavanie() {
               </p>
               <div className="flex flex-wrap items-center gap-x-2 gap-y-2 text-base md:text-[18px] text-[#b8d8d8] mb-7">
                 <span className="inline-flex items-center gap-1.5">
-                  Онлайн · 60 минут · 50 белорусских рублей
+                  Онлайн · 60 минут · 1 500 ₽
                 </span>
               </div>
               <CTAButton
@@ -463,7 +463,7 @@ function AppRasstavanie() {
       <footer className="bg-darkdeep text-[#8db8b8] text-[13px] md:text-[13px] py-6 pb-28">
         <div className="w-full max-w-[1160px] mx-auto px-6 flex flex-col sm:flex-row sm:justify-between gap-2">
           <span>© Пространство психологии</span>
-          <span>Консультация психолога · 60 минут онлайн · 50 белорусских рублей</span>
+          <span>Консультация психолога · 60 минут онлайн · 1 500 ₽</span>
         </div>
       </footer>
 
@@ -490,7 +490,7 @@ function AppRasstavanie() {
         dangerouslySetInnerHTML={{
           __html: `
         if (typeof fbq !== 'undefined') {
-          fbq('track', 'ViewContent', { content_name: 'Rasstavanie', value: 50, currency: 'BYN' });
+          fbq('track', 'ViewContent', { content_name: 'Rasstavanie', value: 1500, currency: 'RUB' });
         }
       `,
         }}
