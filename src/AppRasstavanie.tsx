@@ -1,11 +1,8 @@
 import { useState, useEffect, useRef } from "react";
 import type { ReactNode, MouseEvent } from "react";
-import { ArrowUpRight, Instagram, Send, ShieldCheck, Clock, Users, Lock, CircleDollarSign, Check } from "lucide-react";
+import { ArrowUpRight, Send, ShieldCheck, Clock, Users, Lock, CircleDollarSign, Check } from "lucide-react";
 import { BookingModal } from "./BookingModal";
 import { ymHit } from "./metrika";
-
-const TG_LINK = "https://t.me/prostranstvo_psihologii";
-const INSTAGRAM_LINK = "https://www.instagram.com/prostranstvo_psihologii/";
 
 const heroImg =
   "https://images.pexels.com/photos/5253698/pexels-photo-5253698.jpeg?auto=compress&cs=tinysrgb&h=1400&w=1000";
@@ -177,27 +174,10 @@ function AppRasstavanie() {
               </span>
             </span>
           </a>
-          <div className="flex items-center gap-1.5 md:gap-2 shrink-0">
-            <div className="text-[13px] md:text-[13px] text-muted hidden lg:block mr-3">
+          <div className="flex items-center shrink-0">
+            <div className="text-[13px] md:text-[13px] text-muted hidden lg:block">
               Консультация психолога
             </div>
-            <a
-              href={TG_LINK}
-              aria-label="Telegram-бот"
-              data-event="telegram-click"
-              className="flex h-9 w-9 md:h-10 md:w-10 items-center justify-center rounded-full bg-sage text-deep transition-all duration-200 hover:bg-deep hover:text-white hover:-translate-y-0.5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-deep"
-            >
-              <Send className="h-5 w-5" strokeWidth={1.5} />
-            </a>
-            <a
-              href={INSTAGRAM_LINK}
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label="Instagram"
-              className="flex h-9 w-9 md:h-10 md:w-10 items-center justify-center rounded-full bg-sage text-deep transition-all duration-200 hover:bg-deep hover:text-white hover:-translate-y-0.5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-deep"
-            >
-              <Instagram className="h-5 w-5" strokeWidth={1.5} />
-            </a>
           </div>
         </div>
       </header>
