@@ -96,7 +96,7 @@ Deno.serve(async (req: Request) => {
 
     const message =
       `🔔 <b>Новая заявка</b>\n` +
-      `📍 Источник: Расставание\n` +
+      `📍 Источник: 2 Психолог после расставания лендинг\n` +
       `👤 Имя: ${escapeHtml(name)}\n` +
       `📱 Телефон: ${escapeHtml(phone)}\n` +
       `💬 Способ связи: ${escapeHtml(contactMethod)}\n` +
