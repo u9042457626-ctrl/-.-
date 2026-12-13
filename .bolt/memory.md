@@ -8,7 +8,7 @@
 - Pricing: online consultation, 60 minutes, **1 500 ₽**, money-back guarantee.
 - Booking form on-site; leads flow into the existing Telegram bot → existing Telegram channel (shared with a separate divorce site for Yandex Direct, which must not be modified).
 - Domain used in deliverables: `https://prostranstvo-rasstavanie.bolt.host/`.
-- External MAX profile link (opens in new tab; used in mobile bottom bar).
+- External MAX profile link (opens in new tab).
 
 ## Brand personality & voice
 
@@ -23,8 +23,9 @@
 - Price shown in hero, pricing block, final block, footer, meta/OG — keep in sync.
 - All CTAs: «Записаться на консультацию»; submit buttons open booking form modal.
 - Header social icons (Telegram, Instagram) → t.me/prostranstvo_psihologii (profile, not bot).
-- **Hero benefit icons: neat checkmarks on all breakpoints** (original thematic icons — часы/монета/щит — replaced on tablet/desktop per user request; was breakpoint-scoped before).
-- **Mobile sticky bottom bar (scroll): two buttons in one row** — compact «Записаться на консультацию» + **MAX button** (dark green, message icon). Both show/hide together on scroll. Desktop/tablet: single booking button, no MAX. MAX icon is a neutral message glyph; user may supply brand image.
+- **MAX in sticky header (desktop/tablet only):** round message-icon button next to «Консультация психолога» text, top-right; opens MAX profile in new tab; styled to match site. Hidden on mobile — MAX is in the bottom bar there.
+- Hero benefit icons: neat checkmarks on all breakpoints (user replaced thematic icons).
+- Mobile sticky bottom bar (scroll): two buttons in one row — compact «Записаться на консультацию» + MAX button (dark green, message icon). Both show/hide together on scroll. Desktop/tablet: single booking button.
 - Form fixed order: contact-method radio (Telegram, WhatsApp, MAX; **Telegram preselected each open**), then Телефонный звонок, consent note, name (required), phone (required), comment (optional), submit «Отправить заявку». No personal-data checkbox.
 - Phone field placeholder: Russian format **+7 (___) ___-__-__**; field accepts any input; auto-masking offered but not confirmed.
 - Success flow redirects to `/thanks` (exact user-supplied copy) via full page reload (`window.location.href`).
@@ -35,20 +36,20 @@
 ## Decisions, constraints & rationale
 
 - Framework: Vite + React; React Router for `/thanks`.
-- **Yandex Metrika counter 114996047** (old 114891582 fully removed). Init with `defer: true` (auto-pageview off) + manual `ym(ID, 'hit', URL)` per page — deterministic goal firing for `/thanks` via full reload.
+- **Yandex Metrika counter 114996047** (old 114891582 removed). Init with `defer: true` (auto-pageview off) + manual `ym(ID, 'hit', URL)` per page — deterministic goal firing for `/thanks` via full reload.
 - Meta Pixel **1133814482611505** — unchanged; PageView on main and `/thanks`, custom thank-you event, price event `1 500 ₽`.
 - Submissions via server-side Supabase edge function: lead stored in DB, forwarded to Telegram; bot token in server secrets only — never hardcode tokens.
-- **Telegram message source mark (updated per user): «Источник: 2 Психолог после расставание лендинг»** (was «Расставание»). Change applied server-side, effective immediately; rest of message format unchanged.
+- Telegram message source mark: «Источник: 2 Психолог после расставание лендинг» (changed server-side).
 - Double-submit prevented (button disabled during send).
 - Constraint: changes only to this universal site; separate Yandex Direct divorce site off-limits. Design/texts/form/Pixel protected — never modify without instruction.
-- Lessons: merge user-supplied analytics snippets with project-specific fixes (defer/manual hit) rather than pasting verbatim; counter replacement needs user-side goal reconfiguration; "remove X" may mean replace with simpler element and be breakpoint-scoped; copy-wide edits apply across all surfaces (text, SEO/meta/OG, footer, analytics events); SPA goal issues → prefer explicit `hit` over auto-pageview; phone format follows audience country; mobile layout changes can be breakpoint-scoped; honor exact supplied copy verbatim; group messengers together in UI lists (MAX with Telegram/WhatsApp, before phone call); «убери иконки, поставь галочки» means uniform styled checkmarks everywhere, not just mobile.
+- Lessons: merge user-supplied analytics snippets with project-specific fixes rather than pasting verbatim; counter replacement needs user-side goal reconfiguration; "remove X" may mean replace with simpler element and be breakpoint-scoped; copy-wide edits apply across all surfaces; SPA goal issues → prefer explicit `hit` over auto-pageview; phone format follows audience country; mobile layout changes can be breakpoint-scoped; honor exact supplied copy verbatim; group messengers together in UI lists; «убери иконки, поставь галочки» means uniform styled checkmarks everywhere. MAX placement follows device pattern: bottom bar on mobile, top header on desktop.
 
 ## Open questions & assumptions
 
 - Blocked on user: Telegram bot token (@BotFather) and channel ID (bot must be channel admin) to finish connection and send a test lead.
 - **Metrika setup (user action needed):** create goal «Посещение страниц» with URL containing `/thanks` for counter 114996047. Not yet confirmed.
-- Not yet verified: end-to-end Telegram delivery with new source mark; Pixel firing; Metrika goals under the new counter.
-- Pending offers: automatic phone input masking (+7 auto-format); official MAX brand icon if user supplies one.
+- Not yet verified: end-to-end Telegram delivery; Pixel firing; Metrika goals under the new counter.
+- Pending offers: automatic phone input masking (+7 auto-format); official MAX brand icon (currently neutral message glyph).
 - Assumption: same bot/channel as the separate divorce site; no new bot/channel.
 - Assumption: server-side changes (source mark, price ₽) are deployed and apply to all audiences.
 - Anchor links: not yet verified whether the given domain is the user's final production URL for Yandex Direct; user was told to append hashes to their main domain if different.
