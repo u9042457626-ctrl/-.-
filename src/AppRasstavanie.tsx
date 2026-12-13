@@ -177,10 +177,19 @@ function AppRasstavanie() {
               </span>
             </span>
           </a>
-          <div className="flex items-center shrink-0">
+          <div className="flex items-center gap-3 shrink-0">
             <div className="text-[13px] md:text-[13px] text-muted hidden lg:block">
               Консультация психолога
             </div>
+            <a
+              href={MAX_LINK}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Написать в MAX"
+              className="hidden md:flex h-10 w-10 items-center justify-center rounded-full bg-sage text-deep transition-all duration-200 hover:bg-deep hover:text-white hover:-translate-y-0.5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-deep"
+            >
+              <MessageCircle className="h-5 w-5" strokeWidth={1.5} />
+            </a>
           </div>
         </div>
       </header>
