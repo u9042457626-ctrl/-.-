@@ -198,16 +198,13 @@ function AppRasstavanie() {
               </p>
               <div className="flex flex-col items-start gap-2.5 text-base md:text-[16px] text-deep mb-5">
                 <span className="inline-flex items-center gap-1.5">
-                  <Check className="w-4 h-4 shrink-0 md:hidden" />
-                  <Clock className="hidden md:block w-4 h-4 shrink-0" /> Онлайн · 60 минут
+                  <Check className="w-4 h-4 shrink-0" strokeWidth={2.5} /> Онлайн · 60 минут
                 </span>
                 <span className="inline-flex items-center gap-1.5">
-                  <Check className="w-4 h-4 shrink-0 md:hidden" />
-                  <CircleDollarSign className="hidden md:block w-4 h-4 shrink-0" /> Стоимость консультации — 1 500 ₽
+                  <Check className="w-4 h-4 shrink-0" strokeWidth={2.5} /> Стоимость консультации — 1 500 ₽
                 </span>
                 <span className="inline-flex items-center gap-1.5">
-                  <Check className="w-4 h-4 shrink-0 md:hidden" />
-                  <ShieldCheck className="hidden md:block w-4 h-4 shrink-0" /> Не почувствуете пользы — вернём деньги
+                  <Check className="w-4 h-4 shrink-0" strokeWidth={2.5} /> Не почувствуете пользы — вернём деньги
                 </span>
               </div>
               <CTAButton onOpenForm={() => openFormAndTrack()}>Записаться на консультацию</CTAButton>
