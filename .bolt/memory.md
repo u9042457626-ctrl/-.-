@@ -23,7 +23,7 @@
 - Price shown in hero, pricing block, final block, footer, meta/OG — keep in sync.
 - All CTAs: «Записаться на консультацию»; submit buttons open booking form modal.
 - Header social icons (Telegram, Instagram) → t.me/prostranstvo_psihologii (profile, not bot).
-- Hero benefit icons: checkmarks on mobile, original icons on tablet/desktop.
+- **Hero benefit icons: neat checkmarks on all breakpoints** (original thematic icons — часы/монета/щит — replaced on tablet/desktop per user request; was breakpoint-scoped before).
 - **Mobile sticky bottom bar (scroll): two buttons in one row** — compact «Записаться на консультацию» + **MAX button** (dark green, message icon). Both show/hide together on scroll. Desktop/tablet: single booking button, no MAX. MAX icon is a neutral message glyph; user may supply brand image.
 - Form fixed order: contact-method radio (Telegram, WhatsApp, MAX; **Telegram preselected each open**), then Телефонный звонок, consent note, name (required), phone (required), comment (optional), submit «Отправить заявку». No personal-data checkbox.
 - Phone field placeholder: Russian format **+7 (___) ___-__-__**; field accepts any input; auto-masking offered but not confirmed.
@@ -38,10 +38,10 @@
 - **Yandex Metrika counter 114996047** (old 114891582 fully removed). Init with `defer: true` (auto-pageview off) + manual `ym(ID, 'hit', URL)` per page — deterministic goal firing for `/thanks` via full reload.
 - Meta Pixel **1133814482611505** — unchanged; PageView on main and `/thanks`, custom thank-you event, price event `1 500 ₽`.
 - Submissions via server-side Supabase edge function: lead stored in DB, forwarded to Telegram; bot token in server secrets only — never hardcode tokens.
-- **Telegram message source mark (updated per user): «Источник: 2 Психолог после расставание лендинг»** (was «Расставание»). Change applied server-side, effective immediately; rest of message format (name, phone, contact method, comment, date/time, URL + UTM) unchanged.
+- **Telegram message source mark (updated per user): «Источник: 2 Психолог после расставание лендинг»** (was «Расставание»). Change applied server-side, effective immediately; rest of message format unchanged.
 - Double-submit prevented (button disabled during send).
 - Constraint: changes only to this universal site; separate Yandex Direct divorce site off-limits. Design/texts/form/Pixel protected — never modify without instruction.
-- Lessons: merge user-supplied analytics snippets with project-specific fixes (defer/manual hit) rather than pasting verbatim; counter replacement needs user-side goal reconfiguration; "remove X" may mean replace with simpler element and be breakpoint-scoped; copy-wide edits apply across all surfaces (text, SEO/meta/OG, footer, analytics events); SPA goal issues → prefer explicit `hit` over auto-pageview; phone format follows audience country; mobile layout changes can be breakpoint-scoped; honor exact supplied copy verbatim; group messengers together in UI lists (MAX with Telegram/WhatsApp, before phone call).
+- Lessons: merge user-supplied analytics snippets with project-specific fixes (defer/manual hit) rather than pasting verbatim; counter replacement needs user-side goal reconfiguration; "remove X" may mean replace with simpler element and be breakpoint-scoped; copy-wide edits apply across all surfaces (text, SEO/meta/OG, footer, analytics events); SPA goal issues → prefer explicit `hit` over auto-pageview; phone format follows audience country; mobile layout changes can be breakpoint-scoped; honor exact supplied copy verbatim; group messengers together in UI lists (MAX with Telegram/WhatsApp, before phone call); «убери иконки, поставь галочки» means uniform styled checkmarks everywhere, not just mobile.
 
 ## Open questions & assumptions
 
