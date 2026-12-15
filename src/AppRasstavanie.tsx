@@ -170,8 +170,9 @@ function AppRasstavanie() {
                 className="logo-mark h-full w-full object-cover"
               />
             </span>
-            <span className="font-sans text-[13px] sm:text-sm md:text-xl font-bold leading-tight truncate">
-              Пространство психологии
+            <span className="font-sans text-[13px] sm:text-sm md:text-xl font-bold leading-[1.2] min-w-0">
+              <span className="sm:hidden block">Пространство<br />психологии</span>
+              <span className="hidden sm:inline">Пространство психологии</span>
               <span className="hidden sm:block font-sans text-[11px] tracking-[0.16em] uppercase text-muted mt-0.5">
                 Психологическое сообщество
               </span>
