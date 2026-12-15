@@ -170,14 +170,34 @@ function AppRasstavanie() {
                 className="logo-mark h-full w-full object-cover"
               />
             </span>
-            <span className="font-sans text-sm md:text-xl font-bold leading-tight truncate">
+            <span className="font-sans text-[13px] sm:text-sm md:text-xl font-bold leading-tight truncate">
               Пространство психологии
               <span className="hidden sm:block font-sans text-[11px] tracking-[0.16em] uppercase text-muted mt-0.5">
                 Психологическое сообщество
               </span>
             </span>
           </a>
-          <div className="flex items-center gap-3 shrink-0">
+          <div className="flex items-center gap-2 md:gap-3 shrink-0">
+            <div className="flex md:hidden items-center gap-1.5">
+              <a
+                href="https://t.me/prostranstvo_psihologii"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Telegram"
+                className="flex h-8 w-8 items-center justify-center rounded-full bg-sage text-deep transition-all duration-200 hover:bg-deep hover:text-white"
+              >
+                <Send className="h-4 w-4" strokeWidth={1.5} />
+              </a>
+              <a
+                href={MAX_LINK}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="MAX"
+                className="flex h-8 w-8 items-center justify-center rounded-full bg-sage text-deep transition-all duration-200 hover:bg-deep hover:text-white"
+              >
+                <MessageCircle className="h-4 w-4" strokeWidth={1.5} />
+              </a>
+            </div>
             <div className="text-[13px] md:text-[13px] text-muted hidden lg:block">
               Консультация психолога
             </div>
