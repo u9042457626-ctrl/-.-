@@ -143,10 +143,20 @@ function AppRasstavanie() {
   }, []);
 
   useEffect(() => {
+    if ("scrollRestoration" in window.history) {
+      window.history.scrollRestoration = "manual";
+    }
     const hash = window.location.hash;
-    if (!hash || hash === "#top") return;
+    if (!hash || hash === "#top" || hash === "#") {
+      window.scrollTo(0, 0);
+      requestAnimationFrame(() => window.scrollTo(0, 0));
+      return;
+    }
     const el = document.getElementById(hash.slice(1));
-    if (!el) return;
+    if (!el) {
+      window.scrollTo(0, 0);
+      return;
+    }
     requestAnimationFrame(() => el.scrollIntoView({ behavior: "smooth", block: "start" }));
   }, []);
 
