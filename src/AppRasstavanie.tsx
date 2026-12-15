@@ -518,7 +518,7 @@ function AppRasstavanie() {
           onClick={() => openFormAndTrack()}
           aria-label="Записаться на консультацию"
           data-event="telegram-click"
-          className="flex-1 inline-flex items-center justify-center gap-2 cursor-pointer bg-cream text-deep hover:bg-white px-3.5 py-3 md:px-5 md:py-3.5 text-[15px] md:text-[16px] font-bold tracking-[0.045em] rounded-[3px] shadow-[0_8px_30px_#0a3d3c50] ring-1 ring-deep/30 transition-all duration-200 hover:-translate-y-0.5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-deep"
+          className="flex-1 inline-flex items-center justify-center gap-2 cursor-pointer bg-cream text-deep hover:bg-white px-3 py-2 md:px-5 md:py-3.5 text-[14px] md:text-[16px] font-bold tracking-[0.045em] rounded-[3px] shadow-[0_8px_30px_#0a3d3c50] ring-1 ring-deep/30 transition-all duration-200 hover:-translate-y-0.5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-deep"
         >
           <Send className="w-4 h-4 shrink-0" />
           Записаться на консультацию
@@ -529,7 +529,7 @@ function AppRasstavanie() {
           target="_blank"
           rel="noopener noreferrer"
           aria-label="Написать в MAX"
-          className="md:hidden shrink-0 inline-flex items-center justify-center gap-2 bg-deep hover:bg-ink text-white px-4 py-3 text-[15px] font-bold tracking-[0.045em] rounded-[3px] shadow-[0_8px_30px_#0a3d3c50] ring-1 ring-deep/30 transition-all duration-200 hover:-translate-y-0.5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-deep"
+          className="md:hidden shrink-0 inline-flex items-center justify-center gap-1.5 bg-deep hover:bg-ink text-white px-3 py-2 text-[14px] font-bold tracking-[0.045em] rounded-[3px] shadow-[0_8px_30px_#0a3d3c50] ring-1 ring-deep/30 transition-all duration-200 hover:-translate-y-0.5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-deep"
         >
           <MessageCircle className="w-4 h-4" />
           MAX
