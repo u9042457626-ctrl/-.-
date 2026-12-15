@@ -25,7 +25,7 @@
 - **Mobile sticky header:** two compact oval messenger buttons (icon + text label **Telegram** / **MAX**) in one row with logo and brand text, right side. Labels added because icon-only was unclear to users. Site-colored, reduced font, open in new tab; brand text reduced to fit one line. Hidden on desktop/tablet — desktop keeps prior menu (label + MAX button with visible «MAX» text label top-right).
 - Hero benefit icons: neat checkmarks on all breakpoints.
 - Mobile sticky bottom bar (scroll): two buttons in one row — compact «Записаться на консультацию» + MAX button (dark green, message icon). Both show/hide together on scroll.
-- **Footer messenger buttons:** two labeled buttons above the copyright line — «Написать в Telegram» (plane icon) and «Написать в MAX» (message icon), same messenger links, site-styled, open in new tab; wrap to a new row on narrow screens. Copyright line unchanged.
+- **Footer messenger buttons:** «Написать в Telegram» (plane icon) and «Написать в MAX» (message icon), same messenger links, open in new tab, above the copyright line. On mobile they must always sit in one horizontal row: compact (smaller font/padding), each takes half the width, text never wraps; also one row on desktop. Copyright line unchanged.
 - Form fixed order: contact-method radio (Telegram, WhatsApp, MAX; **Telegram preselected each open**), then Телефонный звонок, consent note, name (required), phone (required), comment (optional), submit «Отправить заявку». No personal-data checkbox.
 - Phone field placeholder: Russian format **+7 (___) ___-__-__**; field accepts any input; auto-masking offered but not confirmed.
 - Success flow redirects to `/thanks` (exact user-supplied copy) via full page reload (`window.location.href`).
@@ -42,11 +42,11 @@
 - Telegram message source mark: «Источник: 2 Психолог после расставание лендинг» (changed server-side).
 - Double-submit prevented (button disabled during send).
 - Constraint: changes only to this universal site; separate Yandex Direct divorce site off-limits. Design/texts/form/Pixel protected — never modify without instruction.
-- Lessons: merge user-supplied analytics snippets with project-specific fixes rather than pasting verbatim; "remove X" may mean replace with simpler element and be breakpoint-scoped; copy-wide edits apply across all surfaces; SPA goal issues → prefer explicit `hit` over auto-pageview; honor exact supplied copy verbatim; group messengers together in UI lists. **Messengers need explicit text labels** — user found icon-only buttons unclear even on mobile; compact oval icon+label buttons are the approved mobile pattern (footer uses «Написать в …» labels). Reducing brand text is acceptable to fit header on one line.
+- Lessons: merge user-supplied analytics snippets with project-specific fixes rather than pasting verbatim; "remove X" may mean replace with simpler element and be breakpoint-scoped; copy-wide edits apply across all surfaces; SPA goal issues → prefer explicit `hit` over auto-pageview; honor exact supplied copy verbatim; group messengers together in UI lists. **Messengers need explicit text labels** — icon-only buttons were unclear to users; compact oval icon+label buttons are the approved mobile pattern. Reducing brand text is acceptable to fit header on one line. When user asks buttons fit one row on mobile, shrink padding/font and prevent text wrapping rather than stacking.
 
 ## Open questions & assumptions
 
-- Blocked on user: Telegram bot token (@BotFather) and channel ID (bot must be channel admin) to finish connection and send a test lead.
+- Blocked on user: Telegram bot token and channel ID (bot must be channel admin) to finish connection and send a test lead.
 - **Metrika setup (user action needed):** create goal «Посещение страниц» with URL containing `/thanks` for counter 114996047. Not yet confirmed.
 - Not yet verified: end-to-end Telegram delivery; Pixel firing; Metrika goals under the new counter.
 - Pending offers: automatic phone input masking (+7 auto-format); official MAX brand icon (currently neutral message glyph + text label).
