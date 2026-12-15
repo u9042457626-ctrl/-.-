@@ -479,23 +479,23 @@ function AppRasstavanie() {
 
       <footer className="bg-darkdeep text-[#8db8b8] text-[13px] md:text-[13px] py-6 pb-28">
         <div className="w-full max-w-[1160px] mx-auto px-6">
-          <div className="flex flex-wrap items-center gap-2.5 mb-4">
+          <div className="flex flex-nowrap items-center gap-2 mb-4">
             <a
               href="https://t.me/prostranstvo_psihologii"
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 no-underline bg-sage/10 hover:bg-deep hover:text-white text-[#b8d8d8] border border-[#8db8b8]/30 px-4 py-2.5 text-[14px] font-bold tracking-[0.045em] rounded-[3px] transition-all duration-200"
+              className="flex-1 min-w-0 inline-flex items-center justify-center gap-1.5 no-underline bg-sage/10 hover:bg-deep hover:text-white text-[#b8d8d8] border border-[#8db8b8]/30 px-3 py-2.5 text-[13px] sm:text-[14px] font-bold tracking-[0.045em] rounded-[3px] transition-all duration-200 whitespace-nowrap"
             >
-              <Send className="w-4 h-4" strokeWidth={1.5} />
+              <Send className="w-4 h-4 shrink-0" strokeWidth={1.5} />
               Написать в Telegram
             </a>
             <a
               href={MAX_LINK}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 no-underline bg-sage/10 hover:bg-deep hover:text-white text-[#b8d8d8] border border-[#8db8b8]/30 px-4 py-2.5 text-[14px] font-bold tracking-[0.045em] rounded-[3px] transition-all duration-200"
+              className="flex-1 min-w-0 inline-flex items-center justify-center gap-1.5 no-underline bg-sage/10 hover:bg-deep hover:text-white text-[#b8d8d8] border border-[#8db8b8]/30 px-3 py-2.5 text-[13px] sm:text-[14px] font-bold tracking-[0.045em] rounded-[3px] transition-all duration-200 whitespace-nowrap"
             >
-              <MessageCircle className="w-4 h-4" strokeWidth={1.5} />
+              <MessageCircle className="w-4 h-4 shrink-0" strokeWidth={1.5} />
               Написать в MAX
             </a>
           </div>
