@@ -184,18 +184,20 @@ function AppRasstavanie() {
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="Telegram"
-                className="flex h-8 w-8 items-center justify-center rounded-full bg-sage text-deep transition-all duration-200 hover:bg-deep hover:text-white"
+                className="inline-flex items-center gap-1.5 h-8 px-3 rounded-full bg-sage text-deep text-[13px] font-bold tracking-[0.04em] transition-all duration-200 hover:bg-deep hover:text-white"
               >
-                <Send className="h-4 w-4" strokeWidth={1.5} />
+                <Send className="h-3.5 w-3.5" strokeWidth={1.5} />
+                Telegram
               </a>
               <a
                 href={MAX_LINK}
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="MAX"
-                className="flex h-8 w-8 items-center justify-center rounded-full bg-sage text-deep transition-all duration-200 hover:bg-deep hover:text-white"
+                className="inline-flex items-center gap-1.5 h-8 px-3 rounded-full bg-sage text-deep text-[13px] font-bold tracking-[0.04em] transition-all duration-200 hover:bg-deep hover:text-white"
               >
-                <MessageCircle className="h-4 w-4" strokeWidth={1.5} />
+                <MessageCircle className="h-3.5 w-3.5" strokeWidth={1.5} />
+                MAX
               </a>
             </div>
             <div className="text-[13px] md:text-[13px] text-muted hidden lg:block">
