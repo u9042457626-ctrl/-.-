@@ -510,7 +510,7 @@ function AppRasstavanie() {
               <span>Написать в MAX</span>
             </a>
           </div>
-          <div className="flex flex-col sm:flex-row sm:justify-between gap-2">
+          <div className="flex flex-col gap-2">
             <span>© Пространство психологии</span>
             <span>Консультация психолога · 60 минут онлайн · 1 500 ₽</span>
           </div>
