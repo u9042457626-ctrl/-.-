@@ -496,8 +496,7 @@ function AppRasstavanie() {
               className="shrink-0 inline-flex items-center justify-center gap-1.5 no-underline bg-sage/10 hover:bg-deep hover:text-white text-[#b8d8d8] border border-[#8db8b8]/30 px-3 py-2.5 text-[13px] sm:text-[14px] font-bold tracking-[0.045em] rounded-[3px] transition-all duration-200 whitespace-nowrap"
             >
               <MessageCircle className="w-4 h-4 shrink-0" strokeWidth={1.5} />
-              <span className="hidden min-[420px]:inline">Написать в MAX</span>
-              <span className="min-[420px]:hidden">MAX</span>
+              <span>Написать в MAX</span>
             </a>
           </div>
           <div className="flex flex-col sm:flex-row sm:justify-between gap-2">
