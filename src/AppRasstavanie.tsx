@@ -495,18 +495,18 @@ function AppRasstavanie() {
               href="https://t.me/prostranstvo_psihologii"
               target="_blank"
               rel="noopener noreferrer"
-              className="flex-1 min-w-0 inline-flex items-center justify-center gap-1.5 no-underline bg-sage/10 hover:bg-deep hover:text-white text-[#b8d8d8] border border-[#8db8b8]/30 px-2 py-2.5 text-[12px] sm:text-[14px] font-bold tracking-[0.02em] rounded-[3px] transition-all duration-200 whitespace-nowrap"
+              className="flex-1 min-w-0 inline-flex items-center justify-center gap-1.5 no-underline bg-sage/10 hover:bg-deep hover:text-white text-[#b8d8d8] border border-[#8db8b8]/30 px-2 py-2 text-[12px] md:px-3 md:py-1.5 md:text-[12px] font-bold tracking-[0.02em] rounded-[3px] transition-all duration-200 whitespace-nowrap"
             >
-              <Send className="w-4 h-4 shrink-0" strokeWidth={1.5} />
+              <Send className="w-3.5 h-3.5 md:w-3.5 md:h-3.5 shrink-0" strokeWidth={1.5} />
               <span className="truncate">Написать в Telegram</span>
             </a>
             <a
               href={MAX_LINK}
               target="_blank"
               rel="noopener noreferrer"
-              className="shrink-0 inline-flex items-center justify-center gap-1.5 no-underline bg-sage/10 hover:bg-deep hover:text-white text-[#b8d8d8] border border-[#8db8b8]/30 px-2.5 py-2.5 text-[12px] sm:text-[14px] font-bold tracking-[0.02em] rounded-[3px] transition-all duration-200 whitespace-nowrap"
+              className="shrink-0 inline-flex items-center justify-center gap-1.5 no-underline bg-sage/10 hover:bg-deep hover:text-white text-[#b8d8d8] border border-[#8db8b8]/30 px-2.5 py-2 text-[12px] md:px-3 md:py-1.5 md:text-[12px] font-bold tracking-[0.02em] rounded-[3px] transition-all duration-200 whitespace-nowrap"
             >
-              <MessageCircle className="w-4 h-4 shrink-0" strokeWidth={1.5} />
+              <MessageCircle className="w-3.5 h-3.5 md:w-3.5 md:h-3.5 shrink-0" strokeWidth={1.5} />
               <span>Написать в MAX</span>
             </a>
           </div>
