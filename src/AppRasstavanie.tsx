@@ -204,16 +204,26 @@ function AppRasstavanie() {
             <div className="text-[13px] md:text-[13px] text-muted hidden lg:block">
               Консультация психолога
             </div>
-            <a
-              href={MAX_LINK}
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label="Написать в MAX"
-              className="hidden md:flex h-10 w-10 md:w-auto md:px-4 items-center justify-center gap-2 rounded-full bg-sage text-deep transition-all duration-200 hover:bg-deep hover:text-white hover:-translate-y-0.5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-deep"
-            >
-              <MessageCircle className="h-5 w-5 shrink-0" strokeWidth={1.5} />
-              <span className="text-[15px] font-bold tracking-[0.045em]">MAX</span>
-            </a>
+            <div className="hidden md:flex items-center gap-2">
+              <a
+                href="https://t.me/prostranstvo_psihologii"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2 no-underline bg-sage text-deep px-4 py-2.5 text-[14px] font-bold tracking-[0.045em] rounded-[3px] transition-all duration-200 hover:bg-deep hover:text-white hover:-translate-y-0.5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-deep"
+              >
+                <Send className="w-4 h-4 shrink-0" strokeWidth={1.5} />
+                Написать в Telegram
+              </a>
+              <a
+                href={MAX_LINK}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2 no-underline bg-sage text-deep px-4 py-2.5 text-[14px] font-bold tracking-[0.045em] rounded-[3px] transition-all duration-200 hover:bg-deep hover:text-white hover:-translate-y-0.5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-deep"
+              >
+                <MessageCircle className="w-4 h-4 shrink-0" strokeWidth={1.5} />
+                Написать в MAX
+              </a>
+            </div>
           </div>
         </div>
       </header>
