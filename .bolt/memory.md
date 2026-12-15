@@ -22,7 +22,7 @@
 - Section structure: hero → «Узнаёте себя?» → «Почему так трудно?» → «Чем поможет психолог?» → «Как проходит консультация?» → community block → pricing → 3-step how-to-book → final block («Онлайн · 60 минут · 1 500 ₽»).
 - Price shown in hero, pricing block, final block, footer, meta/OG — keep in sync.
 - All CTAs: «Записаться на консультацию»; submit buttons open booking form modal.
-- **Mobile sticky header:** two compact round messenger buttons (Telegram «самолётик» icon, MAX message icon) in one row with logo and brand text, right side; brand text «Пространство психологии» reduced on mobile to fit one line. Both open in new tab, styled in site colors. Hidden on desktop/tablet — desktop keeps prior menu (label + MAX button with visible «MAX» text label top-right).
+- **Mobile sticky header:** two compact oval messenger buttons (icon + text label **Telegram** / **MAX**) in one row with logo and brand text, right side. Labels added because icon-only was unclear to users. Site-colored, reduced font, open in new tab; brand text reduced to fit one line. Hidden on desktop/tablet — desktop keeps prior menu (label + MAX button with visible «MAX» text label top-right).
 - Hero benefit icons: neat checkmarks on all breakpoints.
 - Mobile sticky bottom bar (scroll): two buttons in one row — compact «Записаться на консультацию» + MAX button (dark green, message icon). Both show/hide together on scroll.
 - **Footer messenger buttons:** two labeled buttons above the copyright line — «Написать в Telegram» (plane icon) and «Написать в MAX» (message icon), same messenger links, site-styled, open in new tab; wrap to a new row on narrow screens. Copyright line unchanged.
@@ -42,14 +42,14 @@
 - Telegram message source mark: «Источник: 2 Психолог после расставание лендинг» (changed server-side).
 - Double-submit prevented (button disabled during send).
 - Constraint: changes only to this universal site; separate Yandex Direct divorce site off-limits. Design/texts/form/Pixel protected — never modify without instruction.
-- Lessons: merge user-supplied analytics snippets with project-specific fixes rather than pasting verbatim; counter replacement needs user-side goal reconfiguration; "remove X" may mean replace with simpler element and be breakpoint-scoped; copy-wide edits apply across all surfaces; SPA goal issues → prefer explicit `hit` over auto-pageview; phone format follows audience country; mobile layout changes can be breakpoint-scoped; honor exact supplied copy verbatim; group messengers together in UI lists; «убери иконки, поставь галочки» means uniform styled checkmarks everywhere. Messenger links follow device pattern: user asked for Telegram + MAX in mobile top header — external-brand buttons may need visible text on desktop but icon-only compact buttons on mobile; reducing brand text is acceptable to fit header on one line. Footer buttons use explicit «Написать в …» labels — user prefers labeled messenger buttons in the footer (unlike icon-only mobile header).
+- Lessons: merge user-supplied analytics snippets with project-specific fixes rather than pasting verbatim; "remove X" may mean replace with simpler element and be breakpoint-scoped; copy-wide edits apply across all surfaces; SPA goal issues → prefer explicit `hit` over auto-pageview; honor exact supplied copy verbatim; group messengers together in UI lists. **Messengers need explicit text labels** — user found icon-only buttons unclear even on mobile; compact oval icon+label buttons are the approved mobile pattern (footer uses «Написать в …» labels). Reducing brand text is acceptable to fit header on one line.
 
 ## Open questions & assumptions
 
 - Blocked on user: Telegram bot token (@BotFather) and channel ID (bot must be channel admin) to finish connection and send a test lead.
 - **Metrika setup (user action needed):** create goal «Посещение страниц» with URL containing `/thanks` for counter 114996047. Not yet confirmed.
 - Not yet verified: end-to-end Telegram delivery; Pixel firing; Metrika goals under the new counter.
-- Pending offers: automatic phone input masking (+7 auto-format); official MAX brand icon (currently neutral message glyph; desktop header uses text label).
+- Pending offers: automatic phone input masking (+7 auto-format); official MAX brand icon (currently neutral message glyph + text label).
 - Assumption: same bot/channel as the separate divorce site; no new bot/channel.
 - Assumption: server-side changes (source mark, price ₽) are deployed and apply to all audiences.
 - Anchor links: not yet verified whether the given domain is the user's final production URL for Yandex Direct; user was told to append hashes to their main domain if different.
